@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>读书与游戏小站 · 图解视频与原创 H5 小游戏</title>
+  <meta name="description" content="读书与游戏小站：四部读书图解（炼金时代、隐秘的生物、土豆姐和她的提示词、幽默哲学手册）与五款随手能玩的 H5 小游戏（大航海纪元、雷神战机、经典俄罗斯方块、三国塔防、叠叠消）。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E03E26'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F5C531'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%2323124B'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --hero-red: #E03E26;
+      --hero-red-dark: #C8321D;
+      --accent-yellow: #F5C531;
+      --accent-gold: #EAB844;
+      --coral: #F26849;
+      --cream: #FBF7F0;
+      --card-bg: #FFFFFF;
+      --soft-pill: #F5F2EC;
+      --ink: #1A1A1A;
+      --muted: #5A564E;
+      --border: rgba(26, 26, 26, 0.08);
+      --footer-bg: #23124B;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==================== HERO (Signature Vermilion Red Block) ==================== */
+    .hero {
+      background: radial-gradient(circle at 85% 20%, #EF5A3E 0%, var(--hero-red) 58%, var(--hero-red-dark) 100%);
+      color: #FFFFFF;
+      padding: 20px 0 48px;
+      overflow: hidden;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-yellow);
+      display: inline-block;
+      box-shadow: 0 0 0 4px rgba(245, 197, 49, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 310px);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 560px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px 36px;
+      margin-bottom: 26px;
+    }
+    .stat-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 12px;
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .switch-pill {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .switch-pill:hover { background: rgba(255, 255, 255, 0.26); }
+    .switch-pill.active {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: #1A1A1A;
+    }
+
+    .hero-status {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Phone Showcase Mockup */
+    .phone-frame {
+      width: 100%;
+      max-width: 282px;
+      margin: 0 auto;
+      background: #11131A;
+      border-radius: 34px;
+      padding: 11px;
+      box-shadow: 0 24px 55px rgba(40, 6, 0, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.16);
+    }
+    .phone-screen {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 9 / 15.2;
+      background: #14192D;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .phone-cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px;
+      color: #fff;
+      position: relative;
+    }
+    .phone-bottom-bar {
+      background: rgba(8, 10, 16, 0.88);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #fff;
+    }
+    .phone-play-btn {
+      background: var(--accent-yellow);
+      color: #1A1A1A;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* ==================== SECTION HEADERS ==================== */
+    .section {
+      padding: 52px 0 18px;
+    }
+    .section:last-of-type { padding-bottom: 68px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .filter-chip.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* ==================== BOOK CARDS (4-Column Grid) ==================== */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .book-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(35, 18, 75, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(35, 18, 75, 0.11);
+    }
+
+    .book-cover {
+      height: 224px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-navy { background: linear-gradient(155deg, #1E2440 0%, #101324 100%); color: #FFF; }
+    .cover-forest { background: linear-gradient(155deg, #173429 0%, #0D1E18 100%); color: #FFF; }
+    .cover-amber { background: linear-gradient(155deg, #E8C089 0%, #D9A86C 100%); color: #1A1A1A; }
+    .cover-yellow { background: linear-gradient(155deg, #FBD84A 0%, #F2C029 100%); color: #1A1A1A; }
+
+    .cover-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .cover-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .cover-navy .cover-badge { background: #F5C531; color: #1A1A1A; }
+    .cover-forest .cover-badge { background: #9CE05D; color: #112419; }
+    .cover-amber .cover-badge { background: #1A1A1A; color: #F7DEC0; }
+    .cover-yellow .cover-badge { background: #1A1A1A; color: #FBD84A; }
+
+    .cover-headline {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .cover-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 4px;
+      line-height: 1.38;
+    }
+
+    .book-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .book-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .book-author {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 9px;
+    }
+    .book-summary {
+      font-size: 13px;
+      color: #36332D;
+      margin: 0 0 14px;
+      flex: 1;
+    }
+
+    .btn-primary-red {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--hero-red);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      margin-bottom: 8px;
+      transition: filter 0.15s ease;
+    }
+    .btn-primary-red:hover { filter: brightness(1.08); }
+
+    .book-sub-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .btn-soft {
+      display: block;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--soft-pill);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background 0.15s ease;
+    }
+    .btn-soft:hover { background: #EBE6DC; }
+
+    /* ==================== GAME CARDS (Rich Illustrated Cards) ==================== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      border-radius: 22px;
+      overflow: hidden;
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(130px, 0.95fr);
+      min-height: 256px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(17, 15, 36, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(17, 15, 36, 0.22);
+    }
+    .game-card.featured {
+      grid-column: span 2;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr);
+      min-height: 278px;
+    }
+
+    .game-ocean { background: linear-gradient(135deg, #0D2947 0%, #07192E 100%); }
+    .game-sky { background: linear-gradient(135deg, #0C2342 0%, #101A34 60%, #1E183B 100%); }
+    .game-indigo { background: linear-gradient(135deg, #252A3D 0%, #161A28 100%); }
+    .game-maroon { background: linear-gradient(135deg, #6B1F16 0%, #4A130D 100%); }
+    .game-forest { background: linear-gradient(135deg, #0F3528 0%, #092119 100%); }
+
+    .game-content {
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .game-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 197, 49, 0.20);
+      border: 1px solid rgba(245, 197, 49, 0.55);
+      color: #FBD965;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .game-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .game-card.featured .game-title { font-size: 26px; }
+    .game-desc {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.90);
+      line-height: 1.62;
+    }
+    .game-intro {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.58;
+    }
+
+    .game-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .game-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+    .btn-game {
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-game:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-game-gold { background: var(--accent-gold); color: #1E1605; }
+    .btn-game-cyan { background: #38BDF8; color: #051B2C; }
+    .btn-game-coral { background: var(--coral); color: #FFFFFF; }
+
+    .btn-game-ghost {
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .btn-game-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .game-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .game-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .game-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0D2947 0%, rgba(13, 41, 71, 0.18) 38%, rgba(7, 25, 46, 0.12) 100%);
+      pointer-events: none;
+    }
+
+    /* ==================== MODAL (Full Game Description & Controls) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 22, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      background: var(--soft-pill);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .modal-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .modal-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--hero-red);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==================== FOOTER (Deep Indigo Bar) ==================== */
+    .footer {
+      background: var(--footer-bg);
+      color: rgba(255, 255, 255, 0.80);
+      padding: 24px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 960px) {
+      .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .games-grid { grid-template-columns: 1fr; }
+      .game-card.featured { grid-column: span 1; grid-template-columns: 1.2fr 0.9fr; }
+    }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .phone-frame { max-width: 248px; }
+      .game-card, .game-card.featured { grid-template-columns: 1fr; min-height: auto; }
+      .game-visual { height: 156px; order: -1; }
+      .game-visual-overlay {
+        background: linear-gradient(0deg, rgba(13, 41, 71, 0.95) 0%, rgba(13, 41, 71, 0.15) 60%);
+      }
+      .books-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="container">
+      <nav class="nav-bar">
+        <a href="#" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>读书与游戏小站</span>
+        </a>
+        <div class="nav-links">
+          <a href="#books" class="nav-pill">图书解说</a>
+          <a href="#games" class="nav-pill">小游戏</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <h1 id="heroTitle" class="hero-title">四本书的图解视频<br />和五款随手能玩的小游戏</h1>
+          <p id="heroSub" class="hero-sub">
+            每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局大航海纪元、雷神战机、经典俄罗斯方块、三国塔防或者叠叠消。
+          </p>
+
+          <div class="hero-stats">
+            <div>
+              <div id="statBooks" class="stat-num">4</div>
+              <div class="stat-label">部图解视频</div>
+            </div>
+            <div>
+              <div id="statPages" class="stat-num">194</div>
+              <div class="stat-label">页图解</div>
+            </div>
+            <div>
+              <div id="statGames" class="stat-num">5</div>
+              <div class="stat-label">款小游戏</div>
+            </div>
+          </div>
+
+          <div id="heroBookPills" class="hero-pills"></div>
+          <div id="heroStatus" class="hero-status">正在展示：《炼金时代》精华版 · 1:24</div>
+        </div>
+
+        <div class="phone-frame" aria-label="图书解说预览手机框">
+          <div class="phone-screen">
+            <div id="phoneCover" class="phone-cover-wrap cover-navy"></div>
+            <div class="phone-bottom-bar">
+              <span id="phoneMeta">精华版 · 1:24</span>
+              <a id="phoneLink" href="https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z" target="_blank" rel="noopener noreferrer" class="phone-play-btn">前往观看 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: BOOKS -->
+  <section id="books" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">图书解说</h2>
+          <p class="section-sub">点封面先看精华版；想细看，就翻图解，或者看完整版（跳转原互动播放页）。</p>
+        </div>
+      </div>
+      <div id="booksGrid" class="books-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: GAMES -->
+  <section id="games" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">小游戏</h2>
+          <p class="section-sub">手机竖屏玩最顺手，电脑上也能用键盘或鼠标操作。点「玩法介绍」可查看详细说明与操作按键。</p>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-chip active" data-filter="all">全部游戏</button>
+          <button type="button" class="filter-chip" data-filter="github">GitHub Pages 独立新作</button>
+          <button type="button" class="filter-chip" data-filter="archive">原站精选</button>
+        </div>
+      </div>
+      <div id="gamesGrid" class="games-grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div id="footerLeft">图书解说根据原书内容整理，游戏均为纯前端 H5 制作，手机与电脑免安装直玩。</div>
+      <div id="footerRight">GitHub Pages 驱动 · 发布新作自动同步更新</div>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalBadge" style="display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#F5C531;color:#1A1A1A;margin-bottom:6px;"></span>
+          <h3 id="modalTitle" style="margin:0;font-size:22px;font-weight:900;"></h3>
+        </div>
+        <button id="modalCloseBtn" type="button" class="modal-close">关闭</button>
+      </div>
+      <p id="modalDesc" style="margin:0 0 10px;font-size:14px;color:#2E2B26;"></p>
+      <div class="modal-box">
+        <div class="modal-label">详细介绍与特色</div>
+        <div id="modalIntro"></div>
+      </div>
+      <div class="modal-box">
+        <div class="modal-label">操作说明</div>
+        <div id="modalControls"></div>
+      </div>
+      <div id="modalTags" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a id="modalPlayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-red" style="flex:1;margin:0;padding:11px 16px;">立即开始游玩 ↗</a>
+        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft" style="padding:11px 16px;display:none;">查看 GitHub 源码</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Embedded fallback snapshot in case page is opened via local file:// without HTTP fetch
+      const FALLBACK_CATALOG = {
+        site: {
+          title: '读书与游戏小站',
+          subtitle: '每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局大航海纪元、雷神战机、经典俄罗斯方块、三国塔防或者叠叠消。',
+          footerLeft: '图书解说根据原书内容整理，游戏均为纯前端 H5 制作，手机与电脑免安装直玩。',
+          footerRight: 'GitHub Pages 驱动 · 发布新作自动同步更新'
+        },
+        books: [
+          { id: 'alchemy', title: '炼金时代', englishTitle: 'The Age of Alchemy', author: 'Kit Chapman 著 · Profile Books 2026', coverBadge: '读书图解', coverHeadline: '炼金时代', coverSub: '从篝火到元素周期表：化学是怎样被一代代“炼”出来的', coverTheme: 'navy', summary: '从古埃及配方、炼丹炉到拉瓦锡：炼金术士怎样一步步摸出了现代化学。', pages: 55, shortLabel: '看精华版 · 1:24', fullLabel: '完整版 · 6:14', slidesLabel: '翻图解 · 55页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
+          { id: 'hidden-creatures', title: '隐秘的生物', englishTitle: 'Hidden Creatures', author: 'Dino J. Martins 著 · Knopf 2026', coverBadge: '读书图解', coverHeadline: '隐秘的生物', coverSub: '寄生虫怎样悄悄塑造了动物、人类和历史', coverTheme: 'forest', summary: '跳蚤、蚊子、绦虫、水蛭……一位肯尼亚昆虫学家讲寄生虫的生存本事。', pages: 47, shortLabel: '看精华版 · 1:22', fullLabel: '完整版 · 5:00', slidesLabel: '翻图解 · 47页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
+          { id: 'poteto', title: '土豆姐和她的提示词', englishTitle: '@poteto', author: '人物解读 · Lauren Tan（@poteto）', coverBadge: '人物解读', coverHeadline: '土豆姐到底厉害在哪？', coverSub: '一口气看懂 Lauren Tan 的提示词用法，和她真正的秘密武器：验证', coverTheme: 'amber', summary: '一位资深工程师一个月交出两千多个代码改动，她是怎么跟 AI 说话的。', pages: 43, shortLabel: '看精华版 · 1:25', fullLabel: '完整版 · 4:47', slidesLabel: '翻图解 · 43页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
+          { id: 'philosophy-of-humor', title: '幽默哲学手册', englishTitle: 'Handbook of Humor', author: 'Lydia Amir 主编 · Palgrave 2026', coverBadge: '哲学图解', coverHeadline: '哲学为什么要认真对待“好笑”？', coverSub: '一图读懂《帕尔格雷夫幽默哲学手册》', coverTheme: 'yellow', summary: '45 章、2500 年：从古希腊到今天，哲学家们怎样认真对待“好笑”。', pages: 49, shortLabel: '看精华版 · 1:31', fullLabel: '完整版 · 4:44', slidesLabel: '翻图解 · 49页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' }
+        ],
+        games: []
+      };
+
+      const BOOK_ART = {
+        navy: `<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="40" r="24" fill="rgba(245,197,49,0.16)"/>
+          <path d="M40 20h16v12l12 24a8 8 0 0 1-7.2 11.5H35.2A8 8 0 0 1 28 56l12-24V20z" fill="#293159" stroke="#F5C531" stroke-width="2.5"/>
+          <path d="M32 54h32l-4 10H36l-4-10z" fill="#F5C531" opacity="0.88"/>
+          <path d="M34 78c0-6 5-9 5-9s5 3 5 9a5 5 0 0 1-10 0zM43 78c0-7 5-11 5-11s5 4 5 11a5 5 0 0 1-10 0zM52 78c0-6 5-9 5-9s5 3 5 9a5 5 0 0 1-10 0z" fill="#F26849"/>
+          <circle cx="72" cy="24" r="3" fill="#F5C531"/><circle cx="23" cy="29" r="2.2" fill="#FFF"/>
+        </svg>`,
+        forest: `<svg width="110" height="90" viewBox="0 0 110 90" aria-hidden="true">
+          <path d="M18 62 C26 24, 54 24, 62 46 S90 66, 94 34" fill="none" stroke="#9CE05D" stroke-width="14" stroke-linecap="round"/>
+          <path d="M18 62 C26 24, 54 24, 62 46 S90 66, 94 34" fill="none" stroke="#2D5A3D" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 8"/>
+          <circle cx="94" cy="34" r="9" fill="#9CE05D"/>
+          <circle cx="96" cy="32" r="2.5" fill="#0D1E18"/>
+          <circle cx="18" cy="62" r="6" fill="#E05A47"/>
+        </svg>`,
+        amber: `<svg width="104" height="90" viewBox="0 0 104 90" aria-hidden="true">
+          <ellipse cx="52" cy="48" rx="34" ry="26" fill="#F3D6A4" stroke="#1A1A1A" stroke-width="3"/>
+          <circle cx="38" cy="44" r="3.5" fill="#1A1A1A"/>
+          <path d="M58 44h11" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="32" cy="54" r="3.5" fill="#E59872" opacity="0.7"/>
+          <circle cx="69" cy="54" r="3.5" fill="#E59872" opacity="0.7"/>
+          <rect x="20" y="14" width="38" height="16" rx="8" fill="#1A1A1A"/>
+          <text x="39" y="25" text-anchor="middle" font-size="9" fill="#F7DEC0" font-weight="700">@poteto</text>
+        </svg>`,
+        yellow: `<svg width="116" height="86" viewBox="0 0 116 86" aria-hidden="true">
+          <circle cx="36" cy="44" r="26" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+          <circle cx="28" cy="37" r="3" fill="#1A1A1A"/><circle cx="44" cy="37" r="3" fill="#1A1A1A"/>
+          <path d="M23 48c3 11 23 11 26 0z" fill="#E03E26" stroke="#1A1A1A" stroke-width="2"/>
+          <circle cx="82" cy="44" r="23" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+          <circle cx="75" cy="38" r="2.5" fill="#1A1A1A"/><circle cx="89" cy="38" r="2.5" fill="#1A1A1A"/>
+          <path d="M74 54c4-5 12-5 16 0" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M72 44c0 3 2 5 2 5s2-2 2-5" fill="#38BDF8"/>
+        </svg>`
+      };
+
+      const GAME_ART = {
+        sail: `<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+          <circle cx="70" cy="70" r="52" fill="rgba(56,189,248,0.16)" stroke="#F5C531" stroke-width="2"/>
+          <path d="M28 96 Q70 112 112 96 L96 112 Q70 122 44 112 Z" fill="#5A3921" stroke="#F5C531" stroke-width="2"/>
+          <path d="M68 34 L68 96 M68 38 L104 72 L68 74 Z M64 46 L38 78 L64 78 Z" fill="#FAF3E0" stroke="#F5C531" stroke-width="1.5"/>
+        </svg>`,
+        jet: `<svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+          <circle cx="75" cy="75" r="56" fill="rgba(56,189,248,0.12)"/>
+          <path d="M25 22 L45 58 L32 62 L62 108" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M122 28 L102 64 L114 68 L88 106" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="75,26 92,70 122,94 116,104 86,94 82,118 68,118 64,94 34,104 28,94 58,70" fill="#E2E8F0" stroke="#38BDF8" stroke-width="2.5"/>
+          <ellipse cx="75" cy="60" rx="6" ry="12" fill="#FDE047"/>
+          <path d="M68 118 L75 138 L82 118" fill="#38BDF8"/>
+        </svg>`,
+        tetris: `<svg width="144" height="144" viewBox="0 0 144 144" aria-hidden="true">
+          <rect x="22" y="18" width="100" height="108" rx="10" fill="#060910" stroke="#9EB4E0" stroke-width="3"/>
+          <rect x="34" y="96" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="53" y="96" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="72" y="96" width="18" height="18" rx="2" fill="#34C6EB" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="91" y="96" width="18" height="18" rx="2" fill="#34C6EB" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="34" y="77" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="53" y="77" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="53" y="42" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="34" y="61" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="53" y="61" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="72" y="61" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
+        </svg>`,
+        castle: `<svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
+          <rect x="34" y="54" width="68" height="58" rx="4" fill="#8C2F23" stroke="#EAB844" stroke-width="2"/>
+          <rect x="28" y="42" width="18" height="16" fill="#A63A2B"/>
+          <rect x="59" y="42" width="18" height="16" fill="#A63A2B"/>
+          <rect x="90" y="42" width="18" height="16" fill="#A63A2B"/>
+          <path d="M56 112 V84 a12 12 0 0 1 24 0 V112z" fill="#3B100A"/>
+          <line x1="68" y1="18" x2="68" y2="44" stroke="#EAB844" stroke-width="3"/>
+          <polygon points="68,18 98,28 68,38" fill="#E03E26"/>
+          <circle cx="24" cy="30" r="4" fill="#F5C531"/><circle cx="110" cy="46" r="3.5" fill="#F26849"/>
+        </svg>`,
+        blocks: `<svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
+          <rect x="30" y="34" width="22" height="22" rx="3" fill="#F26849"/>
+          <rect x="54" y="34" width="22" height="22" rx="3" fill="#F26849"/>
+          <rect x="54" y="58" width="22" height="22" rx="3" fill="#F26849"/>
+          <rect x="78" y="58" width="22" height="22" rx="3" fill="#38BDF8"/>
+          <rect x="30" y="82" width="22" height="22" rx="3" fill="#F5C531"/>
+          <rect x="54" y="82" width="22" height="22" rx="3" fill="#F5C531"/>
+          <rect x="78" y="82" width="22" height="22" rx="3" fill="#A78BFA"/>
+        </svg>`
+      };
+
+      const BTN_CLASS = {
+        gold: 'btn-game-gold',
+        cyan: 'btn-game-cyan',
+        coral: 'btn-game-coral'
+      };
+
+      let catalog = FALLBACK_CATALOG;
+      let activeBookIdx = 0;
+      let gameFilter = 'all';
+
+      function numToZh(n) {
+        const map = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+        return n <= 10 ? map[n] : String(n);
+      }
+
+      function renderHero() {
+        const totalPages = catalog.books.reduce((s, b) => s + (b.pages || 0), 0);
+        document.getElementById('heroTitle').innerHTML =
+          `${numToZh(catalog.books.length)}本书的图解视频<br />和${numToZh(catalog.games.length)}款随手能玩的小游戏`;
+        document.getElementById('heroSub').textContent = catalog.site.subtitle;
+        document.getElementById('statBooks').textContent = catalog.books.length;
+        document.getElementById('statPages').textContent = totalPages;
+        document.getElementById('statGames').textContent = catalog.games.length;
+        document.getElementById('footerLeft').textContent = catalog.site.footerLeft;
+        document.getElementById('footerRight').textContent = catalog.site.footerRight;
+
+        const pillsEl = document.getElementById('heroBookPills');
+        pillsEl.innerHTML = catalog.books.map((b, i) =>
+          `<button type="button" class="switch-pill ${i === activeBookIdx ? 'active' : ''}" data-book-idx="${i}">${b.title}</button>`
+        ).join('');
+        pillsEl.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => {
+            activeBookIdx = Number(btn.dataset.bookIdx);
+            renderHero();
+          };
+        });
+
+        const cur = catalog.books[activeBookIdx] || catalog.books[0];
+        if (!cur) return;
+        const cleanMeta = (cur.shortLabel || '精华版').replace(/^看/, '');
+        document.getElementById('heroStatus').textContent = `正在展示：《${cur.title}》${cleanMeta}`;
+        const coverEl = document.getElementById('phoneCover');
+        coverEl.className = `phone-cover-wrap cover-${cur.coverTheme || 'navy'}`;
+        coverEl.innerHTML = `
+          <div><span class="cover-badge">${cur.coverBadge || '读书图解'}</span></div>
+          <div class="cover-art">${BOOK_ART[cur.coverTheme] || BOOK_ART.navy}</div>
+          <div>
+            <h3 class="cover-headline" style="font-size:21px;">${cur.coverHeadline || cur.title}</h3>
+            <div class="cover-sub" style="font-size:12px;">${cur.coverSub || cur.summary}</div>
+          </div>
+        `;
+        document.getElementById('phoneMeta').textContent = cleanMeta;
+        document.getElementById('phoneLink').href = cur.url;
+      }
+
+      function renderBooks() {
+        const grid = document.getElementById('booksGrid');
+        grid.innerHTML = catalog.books.map(b => `
+          <article class="book-card">
+            <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="book-cover cover-${b.coverTheme || 'navy'}">
+              <div><span class="cover-badge">${b.coverBadge || '读书图解'}</span></div>
+              <div class="cover-art">${BOOK_ART[b.coverTheme] || BOOK_ART.navy}</div>
+              <div>
+                <h3 class="cover-headline">${b.coverHeadline || b.title}</h3>
+                <div class="cover-sub">${b.coverSub || ''}</div>
+              </div>
+            </a>
+            <div class="book-body">
+              <h3 class="book-title">${b.title}</h3>
+              <div class="book-author">${b.author}</div>
+              <p class="book-summary">${b.summary}</p>
+              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-primary-red">${b.shortLabel || '看精华版'}</a>
+              <div class="book-sub-btns">
+                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-soft">${b.fullLabel || '完整版'}</a>
+                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-soft">${b.slidesLabel || '翻图解'}</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderGames() {
+        const grid = document.getElementById('gamesGrid');
+        const list = catalog.games.filter(g => {
+          if (gameFilter === 'github') return Boolean(g.repoUrl);
+          if (gameFilter === 'archive') return !g.repoUrl;
+          return true;
+        });
+
+        grid.innerHTML = list.map((g, idx) => {
+          const isFeatured = gameFilter === 'all' && idx === 0 && g.featured;
+          const visualHtml = g.coverImage
+            ? `<img src="${g.coverImage}" alt="${g.title}" /><div class="game-visual-overlay"></div>`
+            : (GAME_ART[g.iconType] || GAME_ART.blocks);
+          return `
+            <article class="game-card game-${g.theme || 'ocean'} ${isFeatured ? 'featured' : ''}">
+              <div class="game-content">
+                <div>
+                  <span class="game-badge">${g.badge || '小游戏'}</span>
+                  <h3 class="game-title">${g.title}</h3>
+                  <p class="game-desc">${g.description}</p>
+                  ${g.intro ? `<p class="game-intro">${g.intro}</p>` : ''}
+                  <div class="game-tags">
+                    ${(g.tags || []).map(t => `<span class="game-tag">${t}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="game-actions">
+                  <a href="${g.playUrl}" target="_blank" rel="noopener noreferrer" class="btn-game ${BTN_CLASS[g.accentBtn] || 'btn-game-gold'}">${g.ctaText || '立即游玩'} ↗</a>
+                  <button type="button" class="btn-game-ghost" data-game-detail="${g.id}">玩法介绍</button>
+                  ${g.repoUrl ? `<a href="${g.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-game-ghost">GitHub 源码</a>` : ''}
+                </div>
+              </div>
+              <div class="game-visual">${visualHtml}</div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-game-detail]').forEach(btn => {
+          btn.onclick = () => {
+            const g = catalog.games.find(x => x.id === btn.dataset.gameDetail);
+            if (g) openGameModal(g);
+          };
+        });
+      }
+
+      function openGameModal(g) {
+        document.getElementById('modalBadge').textContent = g.badge || 'H5 小游戏';
+        document.getElementById('modalTitle').textContent = g.title;
+        document.getElementById('modalDesc').textContent = g.description;
+        document.getElementById('modalIntro').textContent = g.intro || g.description;
+        document.getElementById('modalControls').textContent = g.controls || '手机触控与电脑键盘均可操作';
+        document.getElementById('modalTags').innerHTML = (g.tags || [])
+          .map(t => `<span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#F5F2EC;color:#3B372F;">${t}</span>`)
+          .join('');
+        document.getElementById('modalPlayBtn').href = g.playUrl;
+        const repoBtn = document.getElementById('modalRepoBtn');
+        if (g.repoUrl) {
+          repoBtn.href = g.repoUrl;
+          repoBtn.style.display = 'inline-block';
+        } else {
+          repoBtn.style.display = 'none';
+        }
+        document.getElementById('detailModal').classList.add('open');
+      }
+
+      document.getElementById('modalCloseBtn').onclick = () => document.getElementById('detailModal').classList.remove('open');
+      document.getElementById('detailModal').onclick = (e) => {
+        if (e.target.id === 'detailModal') e.currentTarget.classList.remove('open');
+      };
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.onclick = () => {
+          gameFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+          renderGames();
+        };
+      });
+
+      async function boot() {
+        try {
+          const res = await fetch('./catalog.json', { cache: 'no-store' });
+          if (res.ok) catalog = await res.json();
+        } catch {
+          // Keeps embedded fallback snapshot if offline
+        }
+        renderHero();
+        renderBooks();
+        renderGames();
+      }
+      boot();
+    })();
+  </script>
+</body>
+</html>
