@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>读书与游戏小站 · 图解视频与原创 H5 小游戏</title>
-  <meta name="description" content="读书与游戏小站：四部读书图解（炼金时代、隐秘的生物、土豆姐和她的提示词、幽默哲学手册）与五款随手能玩的 H5 小游戏（大航海纪元、雷神战机、经典俄罗斯方块、三国塔防、叠叠消）。" />
+  <meta name="description" content="读书与游戏小站：四部读书图解（炼金时代、隐秘的生物、土豆姐和她的提示词、幽默哲学手册）与六款随手能玩的 H5 小游戏（三国志 · 九州风云、大航海纪元、雷神战机、经典俄罗斯方块、三国塔防、叠叠消）。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E03E26'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F5C531'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%2323124B'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -400,7 +400,7 @@
       overflow: hidden;
       color: #FFFFFF;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(130px, 0.95fr);
+      grid-template-columns: minmax(0, 1.48fr) minmax(130px, 0.9fr);
       min-height: 256px;
       position: relative;
       box-shadow: 0 12px 30px rgba(17, 15, 36, 0.14);
@@ -443,9 +443,11 @@
     }
     .game-title {
       margin: 0 0 8px;
-      font-size: 22px;
+      font-size: 20px;
+      line-height: 1.3;
       font-weight: 900;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
     .game-card.featured .game-title { font-size: 26px; }
     .game-desc {
@@ -638,9 +640,9 @@
 
       <div class="hero-grid">
         <div>
-          <h1 id="heroTitle" class="hero-title">四本书的图解视频<br />和五款随手能玩的小游戏</h1>
+          <h1 id="heroTitle" class="hero-title">四本书的图解视频<br />和六款随手能玩的小游戏</h1>
           <p id="heroSub" class="hero-sub">
-            每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局大航海纪元、雷神战机、经典俄罗斯方块、三国塔防或者叠叠消。
+            每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。
           </p>
 
           <div class="hero-stats">
@@ -653,7 +655,7 @@
               <div class="stat-label">页图解</div>
             </div>
             <div>
-              <div id="statGames" class="stat-num">5</div>
+              <div id="statGames" class="stat-num">6</div>
               <div class="stat-label">款小游戏</div>
             </div>
           </div>
@@ -749,7 +751,7 @@
       const FALLBACK_CATALOG = {
         site: {
           title: '读书与游戏小站',
-          subtitle: '每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局大航海纪元、雷神战机、经典俄罗斯方块、三国塔防或者叠叠消。',
+          subtitle: '每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。',
           footerLeft: '图书解说根据原书内容整理，游戏均为纯前端 H5 制作，手机与电脑免安装直玩。',
           footerRight: 'GitHub Pages 驱动 · 发布新作自动同步更新'
         },
