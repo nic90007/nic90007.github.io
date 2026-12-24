@@ -1,11 +1,85 @@
 {
   "site": {
     "title": "读书与游戏小站",
-    "subtitle": "每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。",
+    "subtitle": "原创 60 秒 3D 剖面科普短视频、竖屏读书图解视频，以及手机与电脑免安装直玩的 H5 小游戏。看懂身边事物的隐藏结构，看累了就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。",
     "sourceArchiveUrl": "https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z",
-    "footerLeft": "图书解说根据原书内容整理，游戏均为纯前端 H5 制作，手机与电脑免安装直玩。",
+    "footerLeft": "3D 科普视频为 Three.js 实时渲染原创，图书解说根据原书整理，游戏均为纯前端 H5 制作。",
     "footerRight": "GitHub Pages 驱动 · 发布新作自动同步更新"
   },
+  "videos": [
+    {
+      "id": "ballpoint-pen-cam",
+      "title": "按一下圆珠笔，笔芯怎么知道该出还是该缩？",
+      "shortTitle": "圆珠笔的机械记忆",
+      "category": "机械原理",
+      "badge": "最新 · 3D 机械剖面",
+      "duration": "01:07",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-24",
+      "summary": "没有芯片也没有电池，只靠推杆斜齿、旋转棘轮、高低卡槽和一根弹簧，把直上直下的推力变成循环旋转的机械状态记忆。",
+      "highlights": [
+        "带斜齿推杆",
+        "45° 旋转棘轮",
+        "深浅交替卡槽",
+        "复位弹簧回弹"
+      ],
+      "tags": [
+        "机械原理",
+        "凸轮棘轮",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_ballpoint_pen.jpg",
+      "videoUrl": "./videos/ballpoint-pen-cam.mp4"
+    },
+    {
+      "id": "human-ear-sound-to-electricity",
+      "title": "耳朵是怎么把声音变成电信号的？",
+      "shortTitle": "人耳传声与听觉编码",
+      "category": "人体奥秘",
+      "badge": "精选 · 3D 解剖剖面",
+      "duration": "01:07",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-24",
+      "summary": "从声波撞击鼓膜、人体最小的三块听小骨杠杆放大，到耳蜗液体掀起行波拨动数万根毛细胞，瞬间转化为发往大脑的神经电脉冲。",
+      "highlights": [
+        "鼓膜共振",
+        "听小骨杠杆放大",
+        "耳蜗基底膜行波",
+        "毛细胞离子通道放电"
+      ],
+      "tags": [
+        "人体奥秘",
+        "听觉神经",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_human_ear.jpg",
+      "videoUrl": "./videos/human-ear-sound-to-electricity.mp4"
+    },
+    {
+      "id": "mosquito-six-needles",
+      "title": "蚊子叮你时，其实往你皮肤里插了 6 根针？",
+      "shortTitle": "蚊子口器的 6 根微针",
+      "category": "自然生物",
+      "badge": "热门 · 3D 微观剖面",
+      "duration": "01:06",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-24",
+      "summary": "蚊子的嘴不是一根直吸管，而是自带“刀锯、撑开器、麻药注射管和探血吸管”的 6 根精密微针手术套装，难怪叮完你才觉得痒。",
+      "highlights": [
+        "下唇外鞘后折",
+        "锯齿微针无痛切开",
+        "弯曲吸管精准寻血",
+        "抗凝唾液双向同步"
+      ],
+      "tags": [
+        "自然生物",
+        "微观解剖",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_mosquito_needles.jpg",
+      "videoUrl": "./videos/mosquito-six-needles.mp4"
+    }
+  ],
   "books": [
     {
       "id": "alchemy",

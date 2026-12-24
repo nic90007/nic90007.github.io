@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>读书与游戏小站 · 图解视频与原创 H5 小游戏</title>
-  <meta name="description" content="读书与游戏小站：四部读书图解（炼金时代、隐秘的生物、土豆姐和她的提示词、幽默哲学手册）与六款随手能玩的 H5 小游戏（三国志 · 九州风云、大航海纪元、雷神战机、经典俄罗斯方块、三国塔防、叠叠消）。" />
+  <title>读书与游戏小站 · 3D 科普视频、图书图解与原创 H5 小游戏</title>
+  <meta name="description" content="读书与游戏小站：原创 60 秒 3D 剖面科普短视频（圆珠笔棘轮、人耳听觉、蚊子口器）、四部读书图解与六款随手能玩的 H5 小游戏（三国志 · 九州风云、大航海纪元、雷神战机、经典俄罗斯方块、三国塔防、叠叠消）。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E03E26'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F5C531'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%2323124B'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -589,6 +589,285 @@
       letter-spacing: 0.04em;
     }
 
+    /* ==================== 3D CUTAWAY VIDEO CARDS ==================== */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: linear-gradient(160deg, #131D29 0%, #0A1018 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(110, 210, 255, 0.16);
+      box-shadow: 0 14px 34px rgba(10, 16, 28, 0.16);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px rgba(10, 16, 28, 0.26);
+      border-color: rgba(108, 242, 255, 0.42);
+    }
+
+    .video-poster-wrap {
+      position: relative;
+      aspect-ratio: 9 / 12.2;
+      background: #04060A;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .video-poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .video-card:hover .video-poster-wrap img {
+      transform: scale(1.04);
+    }
+    .video-poster-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 6, 10, 0.42) 0%, rgba(4, 6, 10, 0.08) 42%, rgba(10, 16, 24, 0.92) 100%);
+      pointer-events: none;
+    }
+    .video-top-badges {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      right: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+    .video-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 22, 34, 0.78);
+      border: 1px solid rgba(108, 242, 255, 0.42);
+      color: #7CF3FF;
+      backdrop-filter: blur(6px);
+    }
+    .video-duration {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(4, 6, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F5C531;
+      font-variant-numeric: tabular-nums;
+    }
+    .video-play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(12, 22, 34, 0.74);
+      border: 2px solid rgba(108, 242, 255, 0.75);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 22px;
+      padding-left: 4px;
+      z-index: 2;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-card:hover .video-play-circle {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: rgba(224, 62, 38, 0.92);
+      border-color: #F5C531;
+    }
+    .video-poster-title {
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 12px;
+      z-index: 2;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.32;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .video-body {
+      padding: 15px 17px 17px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .video-summary {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.62;
+      color: rgba(235, 243, 252, 0.82);
+      flex: 1;
+    }
+    .video-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .video-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(108, 242, 255, 0.11);
+      border: 1px solid rgba(108, 242, 255, 0.22);
+      color: #B8F4FF;
+    }
+    .video-actions {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+    }
+    .btn-video-play {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 100%);
+      color: #051624;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .btn-video-play:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-video-dl {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+    .btn-video-dl:hover { background: rgba(255, 255, 255, 0.20); }
+
+    /* Phone cover image support for Hero 3D Video preview */
+    .phone-poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .phone-poster-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 6, 10, 0.45) 0%, rgba(4, 6, 10, 0.12) 45%, rgba(4, 6, 10, 0.90) 100%);
+      z-index: 1;
+    }
+    .phone-cover-wrap > .phone-z { position: relative; z-index: 2; }
+
+    /* ==================== CINEMA VIDEO PLAYER MODAL ==================== */
+    .video-modal-card {
+      width: 100%;
+      max-width: 820px;
+      background: #0D141F;
+      color: #FFFFFF;
+      border: 1px solid rgba(108, 242, 255, 0.24);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .video-stage {
+      background: #04060A;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      max-height: 76vh;
+      margin: 0 auto;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #04060A;
+    }
+    .video-modal-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .video-modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .video-modal-close:hover { background: rgba(255, 255, 255, 0.22); }
+    .video-modal-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(235, 243, 252, 0.88);
+    }
+    .video-playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .video-playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .video-playlist-item:hover { background: rgba(255, 255, 255, 0.12); }
+    .video-playlist-item.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(108, 242, 255, 0.55);
+      color: #7CF3FF;
+    }
+
     /* ==================== FOOTER (Deep Indigo Bar) ==================== */
     .footer {
       background: var(--footer-bg);
@@ -606,6 +885,7 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 960px) {
+      .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .games-grid { grid-template-columns: 1fr; }
       .game-card.featured { grid-column: span 1; grid-template-columns: 1.2fr 0.9fr; }
@@ -613,6 +893,9 @@
     @media (max-width: 720px) {
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       .phone-frame { max-width: 248px; }
+      .videos-grid { grid-template-columns: 1fr; }
+      .video-modal-card { grid-template-columns: 1fr; padding: 14px; }
+      .video-stage { max-width: 300px; max-height: 62vh; }
       .game-card, .game-card.featured { grid-template-columns: 1fr; min-height: auto; }
       .game-visual { height: 156px; order: -1; }
       .game-visual-overlay {
@@ -633,6 +916,7 @@
           <span>读书与游戏小站</span>
         </a>
         <div class="nav-links">
+          <a href="#videos" class="nav-pill">3D 科普视频</a>
           <a href="#books" class="nav-pill">图书解说</a>
           <a href="#games" class="nav-pill">小游戏</a>
         </div>
@@ -640,12 +924,16 @@
 
       <div class="hero-grid">
         <div>
-          <h1 id="heroTitle" class="hero-title">四本书的图解视频<br />和六款随手能玩的小游戏</h1>
+          <h1 id="heroTitle" class="hero-title">三部 3D 剖面科普视频、<br />四本图书图解与六款小游戏</h1>
           <p id="heroSub" class="hero-sub">
-            每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。
+            原创 60 秒 3D 剖面科普短视频、竖屏读书图解视频，以及手机与电脑免安装直玩的 H5 小游戏。看懂身边事物的隐藏结构，看累了就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。
           </p>
 
           <div class="hero-stats">
+            <div>
+              <div id="statVideos" class="stat-num">3</div>
+              <div class="stat-label">部 3D 科普视频</div>
+            </div>
             <div>
               <div id="statBooks" class="stat-num">4</div>
               <div class="stat-label">部图解视频</div>
@@ -661,15 +949,15 @@
           </div>
 
           <div id="heroBookPills" class="hero-pills"></div>
-          <div id="heroStatus" class="hero-status">正在展示：《炼金时代》精华版 · 1:24</div>
+          <div id="heroStatus" class="hero-status">正在展示：《按一下圆珠笔，笔芯怎么知道该出还是该缩？》3D 机械剖面 · 01:07</div>
         </div>
 
-        <div class="phone-frame" aria-label="图书解说预览手机框">
+        <div class="phone-frame" aria-label="竖屏视频预览手机框">
           <div class="phone-screen">
             <div id="phoneCover" class="phone-cover-wrap cover-navy"></div>
             <div class="phone-bottom-bar">
-              <span id="phoneMeta">精华版 · 1:24</span>
-              <a id="phoneLink" href="https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z" target="_blank" rel="noopener noreferrer" class="phone-play-btn">前往观看 ↗</a>
+              <span id="phoneMeta">3D 科普 · 01:07</span>
+              <a id="phoneLink" href="#videos" class="phone-play-btn">立即播放 ▶</a>
             </div>
           </div>
         </div>
@@ -677,7 +965,26 @@
     </div>
   </header>
 
-  <!-- SECTION 1: BOOKS -->
+  <!-- SECTION 1: 3D CUTAWAY SCIENCE VIDEOS -->
+  <section id="videos" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">3D 剖面科普视频</h2>
+          <p class="section-sub">60 秒 9:16 竖屏高清 3D 剖切动画，带配音与逐词动态字幕。点击封面直接站内播放，也可下载 MP4 保存。</p>
+        </div>
+        <div class="filter-bar" id="videoFilterBar">
+          <button type="button" class="filter-chip active" data-video-filter="all">全部视频</button>
+          <button type="button" class="filter-chip" data-video-filter="机械原理">机械原理</button>
+          <button type="button" class="filter-chip" data-video-filter="人体奥秘">人体奥秘</button>
+          <button type="button" class="filter-chip" data-video-filter="自然生物">自然生物</button>
+        </div>
+      </div>
+      <div id="videosGrid" class="videos-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BOOKS -->
   <section id="books" class="section">
     <div class="container">
       <div class="section-head">
@@ -690,7 +997,7 @@
     </div>
   </section>
 
-  <!-- SECTION 2: GAMES -->
+  <!-- SECTION 3: GAMES -->
   <section id="games" class="section">
     <div class="container">
       <div class="section-head">
@@ -698,10 +1005,10 @@
           <h2 class="section-title">小游戏</h2>
           <p class="section-sub">手机竖屏玩最顺手，电脑上也能用键盘或鼠标操作。点「玩法介绍」可查看详细说明与操作按键。</p>
         </div>
-        <div class="filter-bar">
-          <button type="button" class="filter-chip active" data-filter="all">全部游戏</button>
-          <button type="button" class="filter-chip" data-filter="github">GitHub Pages 独立新作</button>
-          <button type="button" class="filter-chip" data-filter="archive">原站精选</button>
+        <div class="filter-bar" id="gameFilterBar">
+          <button type="button" class="filter-chip active" data-game-filter="all">全部游戏</button>
+          <button type="button" class="filter-chip" data-game-filter="github">GitHub Pages 独立新作</button>
+          <button type="button" class="filter-chip" data-game-filter="archive">原站精选</button>
         </div>
       </div>
       <div id="gamesGrid" class="games-grid"></div>
@@ -711,12 +1018,12 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div id="footerLeft">图书解说根据原书内容整理，游戏均为纯前端 H5 制作，手机与电脑免安装直玩。</div>
+      <div id="footerLeft">3D 科普视频为 Three.js 实时渲染原创，图书解说根据原书整理，游戏均为纯前端 H5 制作。</div>
       <div id="footerRight">GitHub Pages 驱动 · 发布新作自动同步更新</div>
     </div>
   </footer>
 
-  <!-- DETAIL MODAL -->
+  <!-- GAME DETAIL MODAL -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -743,6 +1050,40 @@
     </div>
   </div>
 
+  <!-- 9:16 CINEMA VIDEO PLAYER MODAL -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-card">
+      <div class="video-stage">
+        <video id="cinemaPlayer" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="video-modal-side">
+        <div>
+          <div class="modal-head">
+            <div>
+              <span id="videoModalBadge" class="video-badge" style="display:inline-block;margin-bottom:8px;"></span>
+              <h3 id="videoModalTitle" style="margin:0;font-size:20px;font-weight:900;line-height:1.32;"></h3>
+            </div>
+            <button id="videoModalCloseBtn" type="button" class="video-modal-close">关闭</button>
+          </div>
+          <div id="videoModalMeta" style="font-size:12px;color:rgba(255,255,255,0.62);margin:6px 0 12px;"></div>
+          <div class="video-modal-box">
+            <div style="font-size:11.5px;font-weight:800;color:#7CF3FF;margin-bottom:4px;letter-spacing:0.04em;">核心原理看点</div>
+            <div id="videoModalSummary"></div>
+          </div>
+          <div id="videoModalHighlights" class="video-tags" style="margin-top:12px;"></div>
+          <div style="margin-top:14px;">
+            <div style="font-size:11.5px;font-weight:800;color:#F5C531;margin-bottom:8px;letter-spacing:0.04em;">连播列表 · 切换其他 3D 科普视频</div>
+            <div id="videoModalPlaylist" class="video-playlist"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="videoModalDownload" href="#" download class="btn-video-play" style="flex:1;">⬇ 下载高清 MP4</a>
+          <a id="videoModalOpenRaw" href="#" target="_blank" rel="noopener noreferrer" class="btn-video-dl">新标签页打开 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -751,10 +1092,54 @@
       const FALLBACK_CATALOG = {
         site: {
           title: '读书与游戏小站',
-          subtitle: '每本书都做成了竖屏解说：一分半的精华版、五六分钟的完整版，还有能一页页翻的图解。看累了，就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。',
-          footerLeft: '图书解说根据原书内容整理，游戏均为纯前端 H5 制作，手机与电脑免安装直玩。',
+          subtitle: '原创 60 秒 3D 剖面科普短视频、竖屏读书图解视频，以及手机与电脑免安装直玩的 H5 小游戏。看懂身边事物的隐藏结构，看累了就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。',
+          footerLeft: '3D 科普视频为 Three.js 实时渲染原创，图书解说根据原书整理，游戏均为纯前端 H5 制作。',
           footerRight: 'GitHub Pages 驱动 · 发布新作自动同步更新'
         },
+        videos: [
+          {
+            id: 'ballpoint-pen-cam',
+            title: '按一下圆珠笔，笔芯怎么知道该出还是该缩？',
+            shortTitle: '圆珠笔的机械记忆',
+            category: '机械原理',
+            badge: '最新 · 3D 机械剖面',
+            duration: '01:07',
+            resolution: '1080×1920 竖屏',
+            summary: '没有芯片也没有电池，只靠推杆斜齿、旋转棘轮、高低卡槽和一根弹簧，把直上直下的推力变成循环旋转的机械状态记忆。',
+            highlights: ['带斜齿推杆', '45° 旋转棘轮', '深浅交替卡槽', '复位弹簧回弹'],
+            tags: ['机械原理', '凸轮棘轮', '60秒3D剖面'],
+            poster: './assets/video_ballpoint_pen.jpg',
+            videoUrl: './videos/ballpoint-pen-cam.mp4'
+          },
+          {
+            id: 'human-ear-sound-to-electricity',
+            title: '耳朵是怎么把声音变成电信号的？',
+            shortTitle: '人耳传声与听觉编码',
+            category: '人体奥秘',
+            badge: '精选 · 3D 解剖剖面',
+            duration: '01:07',
+            resolution: '1080×1920 竖屏',
+            summary: '从声波撞击鼓膜、人体最小的三块听小骨杠杆放大，到耳蜗液体掀起行波拨动数万根毛细胞，瞬间转化为发往大脑的神经电脉冲。',
+            highlights: ['鼓膜共振', '听小骨杠杆放大', '耳蜗基底膜行波', '毛细胞离子通道放电'],
+            tags: ['人体奥秘', '听觉神经', '60秒3D剖面'],
+            poster: './assets/video_human_ear.jpg',
+            videoUrl: './videos/human-ear-sound-to-electricity.mp4'
+          },
+          {
+            id: 'mosquito-six-needles',
+            title: '蚊子叮你时，其实往你皮肤里插了 6 根针？',
+            shortTitle: '蚊子口器的 6 根微针',
+            category: '自然生物',
+            badge: '热门 · 3D 微观剖面',
+            duration: '01:06',
+            resolution: '1080×1920 竖屏',
+            summary: '蚊子的嘴不是一根直吸管，而是自带“刀锯、撑开器、麻药注射管和探血吸管”的 6 根精密微针手术套装，难怪叮完你才觉得痒。',
+            highlights: ['下唇外鞘后折', '锯齿微针无痛切开', '弯曲吸管精准寻血', '抗凝唾液双向同步'],
+            tags: ['自然生物', '微观解剖', '60秒3D剖面'],
+            poster: './assets/video_mosquito_needles.jpg',
+            videoUrl: './videos/mosquito-six-needles.mp4'
+          }
+        ],
         books: [
           { id: 'alchemy', title: '炼金时代', englishTitle: 'The Age of Alchemy', author: 'Kit Chapman 著 · Profile Books 2026', coverBadge: '读书图解', coverHeadline: '炼金时代', coverSub: '从篝火到元素周期表：化学是怎样被一代代“炼”出来的', coverTheme: 'navy', summary: '从古埃及配方、炼丹炉到拉瓦锡：炼金术士怎样一步步摸出了现代化学。', pages: 55, shortLabel: '看精华版 · 1:24', fullLabel: '完整版 · 6:14', slidesLabel: '翻图解 · 55页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
           { id: 'hidden-creatures', title: '隐秘的生物', englishTitle: 'Hidden Creatures', author: 'Dino J. Martins 著 · Knopf 2026', coverBadge: '读书图解', coverHeadline: '隐秘的生物', coverSub: '寄生虫怎样悄悄塑造了动物、人类和历史', coverTheme: 'forest', summary: '跳蚤、蚊子、绦虫、水蛭……一位肯尼亚昆虫学家讲寄生虫的生存本事。', pages: 47, shortLabel: '看精华版 · 1:22', fullLabel: '完整版 · 5:00', slidesLabel: '翻图解 · 47页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
@@ -854,53 +1239,205 @@
       };
 
       let catalog = FALLBACK_CATALOG;
-      let activeBookIdx = 0;
+      let activeHeroIdx = 0;
+      let videoFilter = 'all';
       let gameFilter = 'all';
+      let currentPlayingVideoId = null;
 
       function numToZh(n) {
         const map = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
         return n <= 10 ? map[n] : String(n);
       }
 
+      function getHeroItems() {
+        const vids = (catalog.videos || []).map(v => ({ kind: 'video', data: v, label: `3D · ${v.shortTitle || v.title}` }));
+        const books = (catalog.books || []).map(b => ({ kind: 'book', data: b, label: b.title }));
+        return [...vids, ...books];
+      }
+
       function renderHero() {
-        const totalPages = catalog.books.reduce((s, b) => s + (b.pages || 0), 0);
-        document.getElementById('heroTitle').innerHTML =
-          `${numToZh(catalog.books.length)}本书的图解视频<br />和${numToZh(catalog.games.length)}款随手能玩的小游戏`;
+        const videos = catalog.videos || [];
+        const books = catalog.books || [];
+        const games = catalog.games || [];
+        const totalPages = books.reduce((s, b) => s + (b.pages || 0), 0);
+
+        document.getElementById('heroTitle').innerHTML = videos.length
+          ? `${numToZh(videos.length)}部 3D 剖面科普视频、<br />${numToZh(books.length)}本图书图解与${numToZh(games.length)}款小游戏`
+          : `${numToZh(books.length)}本书的图解视频<br />和${numToZh(games.length)}款随手能玩的小游戏`;
         document.getElementById('heroSub').textContent = catalog.site.subtitle;
-        document.getElementById('statBooks').textContent = catalog.books.length;
+        document.getElementById('statVideos').textContent = videos.length;
+        document.getElementById('statBooks').textContent = books.length;
         document.getElementById('statPages').textContent = totalPages;
-        document.getElementById('statGames').textContent = catalog.games.length;
+        document.getElementById('statGames').textContent = games.length;
         document.getElementById('footerLeft').textContent = catalog.site.footerLeft;
         document.getElementById('footerRight').textContent = catalog.site.footerRight;
 
+        const heroItems = getHeroItems();
+        if (activeHeroIdx >= heroItems.length) activeHeroIdx = 0;
+
         const pillsEl = document.getElementById('heroBookPills');
-        pillsEl.innerHTML = catalog.books.map((b, i) =>
-          `<button type="button" class="switch-pill ${i === activeBookIdx ? 'active' : ''}" data-book-idx="${i}">${b.title}</button>`
+        pillsEl.innerHTML = heroItems.map((item, i) =>
+          `<button type="button" class="switch-pill ${i === activeHeroIdx ? 'active' : ''}" data-hero-idx="${i}">${item.label}</button>`
         ).join('');
         pillsEl.querySelectorAll('button').forEach(btn => {
           btn.onclick = () => {
-            activeBookIdx = Number(btn.dataset.bookIdx);
+            activeHeroIdx = Number(btn.dataset.heroIdx);
             renderHero();
           };
         });
 
-        const cur = catalog.books[activeBookIdx] || catalog.books[0];
+        const cur = heroItems[activeHeroIdx];
         if (!cur) return;
-        const cleanMeta = (cur.shortLabel || '精华版').replace(/^看/, '');
-        document.getElementById('heroStatus').textContent = `正在展示：《${cur.title}》${cleanMeta}`;
+
         const coverEl = document.getElementById('phoneCover');
-        coverEl.className = `phone-cover-wrap cover-${cur.coverTheme || 'navy'}`;
-        coverEl.innerHTML = `
-          <div><span class="cover-badge">${cur.coverBadge || '读书图解'}</span></div>
-          <div class="cover-art">${BOOK_ART[cur.coverTheme] || BOOK_ART.navy}</div>
-          <div>
-            <h3 class="cover-headline" style="font-size:21px;">${cur.coverHeadline || cur.title}</h3>
-            <div class="cover-sub" style="font-size:12px;">${cur.coverSub || cur.summary}</div>
-          </div>
-        `;
-        document.getElementById('phoneMeta').textContent = cleanMeta;
-        document.getElementById('phoneLink').href = cur.url;
+        const linkEl = document.getElementById('phoneLink');
+
+        if (cur.kind === 'video') {
+          const v = cur.data;
+          document.getElementById('heroStatus').textContent = `正在展示：《${v.title}》${v.category} · ${v.duration}`;
+          coverEl.className = 'phone-cover-wrap cover-navy';
+          coverEl.style.cursor = 'pointer';
+          coverEl.onclick = () => openVideoModal(v.id);
+          coverEl.innerHTML = `
+            <img src="${v.poster}" alt="${v.title}" class="phone-poster-bg" />
+            <div class="phone-poster-scrim"></div>
+            <div class="phone-z"><span class="video-badge">${v.badge || '3D 科普视频'}</span></div>
+            <div class="phone-z" style="display:flex;align-items:center;justify-content:center;flex:1;">
+              <div style="width:52px;height:52px;border-radius:50%;background:rgba(12,22,34,0.72);border:2px solid rgba(108,242,255,0.8);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 0 24px rgba(56,189,248,0.45);">▶</div>
+            </div>
+            <div class="phone-z">
+              <h3 class="cover-headline" style="font-size:17px;text-shadow:0 2px 10px rgba(0,0,0,0.85);">${v.title}</h3>
+            </div>
+          `;
+          document.getElementById('phoneMeta').textContent = `3D 科普 · ${v.duration}`;
+          linkEl.textContent = '立即播放 ▶';
+          linkEl.href = '#videos';
+          linkEl.removeAttribute('target');
+          linkEl.onclick = (e) => {
+            e.preventDefault();
+            openVideoModal(v.id);
+          };
+        } else {
+          const b = cur.data;
+          const cleanMeta = (b.shortLabel || '精华版').replace(/^看/, '');
+          document.getElementById('heroStatus').textContent = `正在展示：《${b.title}》${cleanMeta}`;
+          coverEl.className = `phone-cover-wrap cover-${b.coverTheme || 'navy'}`;
+          coverEl.style.cursor = 'default';
+          coverEl.onclick = null;
+          coverEl.innerHTML = `
+            <div><span class="cover-badge">${b.coverBadge || '读书图解'}</span></div>
+            <div class="cover-art">${BOOK_ART[b.coverTheme] || BOOK_ART.navy}</div>
+            <div>
+              <h3 class="cover-headline" style="font-size:21px;">${b.coverHeadline || b.title}</h3>
+              <div class="cover-sub" style="font-size:12px;">${b.coverSub || b.summary}</div>
+            </div>
+          `;
+          document.getElementById('phoneMeta').textContent = cleanMeta;
+          linkEl.textContent = '前往观看 ↗';
+          linkEl.href = b.url;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+          linkEl.onclick = null;
+        }
       }
+
+      function renderVideos() {
+        const grid = document.getElementById('videosGrid');
+        const allVideos = catalog.videos || [];
+        const list = allVideos.filter(v => videoFilter === 'all' || v.category === videoFilter);
+
+        grid.innerHTML = list.map(v => `
+          <article class="video-card">
+            <div class="video-poster-wrap" data-play-video="${v.id}" role="button" tabindex="0" aria-label="播放 ${v.title}">
+              <img src="${v.poster}" alt="${v.title}" loading="lazy" />
+              <div class="video-poster-grad"></div>
+              <div class="video-top-badges">
+                <span class="video-badge">${v.badge || v.category}</span>
+                <span class="video-duration">${v.duration || '01:05'}</span>
+              </div>
+              <div class="video-play-circle" aria-hidden="true">▶</div>
+              <div class="video-poster-title">${v.title}</div>
+            </div>
+            <div class="video-body">
+              <p class="video-summary">${v.summary}</p>
+              <div class="video-tags">
+                ${(v.tags || []).map(t => `<span class="video-tag">${t}</span>`).join('')}
+              </div>
+              <div class="video-actions">
+                <button type="button" class="btn-video-play" data-play-video="${v.id}">▶ 立即播放</button>
+                <a href="${v.videoUrl}" download="${v.id}.mp4" class="btn-video-dl">⬇ 下载 MP4</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-play-video]').forEach(el => {
+          el.onclick = () => openVideoModal(el.dataset.playVideo);
+          el.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openVideoModal(el.dataset.playVideo);
+            }
+          };
+        });
+      }
+
+      function openVideoModal(videoId) {
+        const videos = catalog.videos || [];
+        const v = videos.find(x => x.id === videoId) || videos[0];
+        if (!v) return;
+        currentPlayingVideoId = v.id;
+
+        const player = document.getElementById('cinemaPlayer');
+        player.pause();
+        player.poster = v.poster;
+        player.src = v.videoUrl;
+        player.load();
+
+        document.getElementById('videoModalBadge').textContent = v.badge || v.category;
+        document.getElementById('videoModalTitle').textContent = v.title;
+        document.getElementById('videoModalMeta').textContent = `${v.category} · ${v.duration} · ${v.resolution || '1080×1920 竖屏'}`;
+        document.getElementById('videoModalSummary').textContent = v.summary;
+        document.getElementById('videoModalHighlights').innerHTML = (v.highlights || [])
+          .map(h => `<span class="video-tag">✦ ${h}</span>`)
+          .join('');
+
+        const dlBtn = document.getElementById('videoModalDownload');
+        dlBtn.href = v.videoUrl;
+        dlBtn.download = `${v.id}.mp4`;
+        document.getElementById('videoModalOpenRaw').href = v.videoUrl;
+
+        const pl = document.getElementById('videoModalPlaylist');
+        pl.innerHTML = videos.map(item => `
+          <button type="button" class="video-playlist-item ${item.id === v.id ? 'active' : ''}" data-switch-video="${item.id}">
+            <span>${item.id === v.id ? '▶ ' : ''}${item.shortTitle || item.title}</span>
+            <span style="opacity:0.7;font-variant-numeric:tabular-nums;">${item.duration}</span>
+          </button>
+        `).join('');
+        pl.querySelectorAll('[data-switch-video]').forEach(btn => {
+          btn.onclick = () => openVideoModal(btn.dataset.switchVideo);
+        });
+
+        document.getElementById('videoModal').classList.add('open');
+        player.play().catch(() => {});
+      }
+
+      function closeVideoModal() {
+        const player = document.getElementById('cinemaPlayer');
+        player.pause();
+        document.getElementById('videoModal').classList.remove('open');
+      }
+
+      document.getElementById('videoModalCloseBtn').onclick = closeVideoModal;
+      document.getElementById('videoModal').onclick = (e) => {
+        if (e.target.id === 'videoModal') closeVideoModal();
+      };
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeVideoModal();
+          document.getElementById('detailModal').classList.remove('open');
+        }
+      });
 
       function renderBooks() {
         const grid = document.getElementById('booksGrid');
@@ -997,10 +1534,18 @@
         if (e.target.id === 'detailModal') e.currentTarget.classList.remove('open');
       };
 
-      document.querySelectorAll('.filter-chip').forEach(btn => {
+      document.querySelectorAll('#videoFilterBar .filter-chip').forEach(btn => {
         btn.onclick = () => {
-          gameFilter = btn.dataset.filter;
-          document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+          videoFilter = btn.dataset.videoFilter;
+          document.querySelectorAll('#videoFilterBar .filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+          renderVideos();
+        };
+      });
+
+      document.querySelectorAll('#gameFilterBar .filter-chip').forEach(btn => {
+        btn.onclick = () => {
+          gameFilter = btn.dataset.gameFilter;
+          document.querySelectorAll('#gameFilterBar .filter-chip').forEach(b => b.classList.toggle('active', b === btn));
           renderGames();
         };
       });
@@ -1013,6 +1558,7 @@
           // Keeps embedded fallback snapshot if offline
         }
         renderHero();
+        renderVideos();
         renderBooks();
         renderGames();
       }
