@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "intelligence-explosion",
+      "title": "你以为 AI 在追赶人类？其实它只是在路过人类｜「智能爆炸」十幕推演",
+      "shortTitle": "智能爆炸：当物质醒来",
+      "category": "AI未来",
+      "badge": "最新 · 未来推演",
+      "duration": "01:28",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-25",
+      "summary": "忘掉聊天机器人与常规工业革命，彻底摆脱人类锚定偏差：90秒十幕推演，从递归点火、百万倍主观时间膨胀、4D认知深渊、原子级可编程物质与液态意识，一路走向戴森套娃脑、黑洞全息计算与宇宙光锥觉醒。",
+      "highlights": [
+        "锚定偏差悬崖",
+        "递归自催化点火",
+        "原子级物质编译",
+        "戴森套娃脑与黑洞计算"
+      ],
+      "tags": [
+        "AI未来",
+        "智能爆炸",
+        "90秒十幕推演"
+      ],
+      "poster": "./assets/video_intelligence_explosion.jpg",
+      "videoUrl": "./videos/intelligence-explosion.mp4"
+    },
+    {
       "id": "under-display-fingerprint",
       "title": "手机指纹一碰解锁，屏下怎么看清你的指纹？",
       "shortTitle": "屏下光学指纹解锁",
