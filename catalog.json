@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "under-display-fingerprint",
+      "title": "手机指纹一碰解锁，屏下怎么看清你的指纹？",
+      "shortTitle": "屏下光学指纹解锁",
+      "category": "现代科技",
+      "badge": "最新 · 3D 光学剖面",
+      "duration": "01:01",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-25",
+      "summary": "手指压上玻璃瞬间，OLED 屏幕全亮充当补光灯；指纹脊谷反射出的明暗光线穿过像素微米缝隙，经微透镜聚焦到屏下 CMOS 传感器拍出高清指纹照，不到半秒完成解锁。",
+      "highlights": [
+        "OLED屏幕自打光",
+        "指纹脊谷明暗反射",
+        "穿透像素微米缝隙",
+        "微透镜聚焦CMOS成像"
+      ],
+      "tags": [
+        "现代科技",
+        "光学原理",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_under_display_fingerprint.jpg",
+      "videoUrl": "./videos/under-display-fingerprint.mp4"
+    },
+    {
       "id": "ballpoint-pen-cam",
       "title": "按一下圆珠笔，笔芯怎么知道该出还是该缩？",
       "shortTitle": "圆珠笔的机械记忆",
