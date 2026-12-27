@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "airplane-wing-lift",
+      "title": "飞机飞到万米高空，机翼怎么托起几百吨机身？",
+      "shortTitle": "机翼升力与空气跑道",
+      "category": "航空原理",
+      "badge": "最新 · 3D 气动剖面",
+      "duration": "01:02",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-27",
+      "summary": "发动机只负责把客机往前推，真正抗住几百吨重力的是两侧上拱下平、微微上仰的机翼：上表面气流加速产生低压吸力，底面减速形成高压托力，后缘再把亿万气流狠狠向下压出，反作用力硬生生托起整架飞机。",
+      "highlights": [
+        "前圆后尖流线翼型",
+        "上表面加速低压上吸",
+        "下表面减速高压上托",
+        "后缘下洗反作用升力"
+      ],
+      "tags": [
+        "航空原理",
+        "空气动力学",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_airplane_wing_lift.jpg",
+      "videoUrl": "./videos/airplane-wing-lift.mp4"
+    },
+    {
       "id": "zipper-wedge-mechanism",
       "title": "拉链上下一拉，几百颗牙齿怎么严丝合缝咬一起？",
       "shortTitle": "拉链的 Y 型斜道魔术",
