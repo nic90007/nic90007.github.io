@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "zipper-wedge-mechanism",
+      "title": "拉链上下一拉，几百颗牙齿怎么严丝合缝咬一起？",
+      "shortTitle": "拉链的 Y 型斜道魔术",
+      "category": "日常机械",
+      "badge": "最新 · 3D 机械剖面",
+      "duration": "01:04",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-27",
+      "summary": "不用胶水也不用磁铁，拉链头里藏着一条 Y 字形金属导轨和中央三角尖楔：上拉强迫黄铜链牙斜角错位、凸钩精准扣入凹槽横向锁死；下拉则用尖楔顺缝逐对撬开。",
+      "highlights": [
+        "Y型金属导轨",
+        "黄铜链牙凸钩凹槽",
+        "斜角错位横向锁死",
+        "三角尖楔逐对撬开"
+      ],
+      "tags": [
+        "日常机械",
+        "几何结构",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_zipper_wedge.jpg",
+      "videoUrl": "./videos/zipper-wedge-mechanism.mp4"
+    },
+    {
       "id": "intelligence-explosion",
       "title": "你以为 AI 在追赶人类？其实它只是在路过人类｜「智能爆炸」十幕推演",
       "shortTitle": "智能爆炸：当物质醒来",
