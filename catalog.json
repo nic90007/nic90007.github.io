@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "fiber-optic-light-tunnel",
+      "title": "比头发丝还细的光纤，怎么一秒传完上百部电影？",
+      "shortTitle": "光纤的光速镜子隧道",
+      "category": "现代科技",
+      "badge": "最新 · 3D 光学剖面",
+      "duration": "01:00",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-28",
+      "summary": "脱掉黑色护套和缓冲层，光纤内部由高纯度纤芯与低折射率包层组成：激光脉冲斜射入内撞壁 100% 全内反射，拐弯也不漏光；更有红金蓝紫几十种波长的激光并行传输，把一根玻璃细丝变成几十条光速高速路。",
+      "highlights": [
+        "四层同心阶梯剥离",
+        "高纯纤芯与低折射包层",
+        "全内反射拐弯不漏光",
+        "多色波分复用并行车道"
+      ],
+      "tags": [
+        "现代科技",
+        "光学通信",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_fiber_optic.jpg",
+      "videoUrl": "./videos/fiber-optic-light-tunnel.mp4"
+    },
+    {
       "id": "desert-cactus-water-storage",
       "title": "沙漠半年不下雨，仙人掌凭什么存下几吨水还晒不干？",
       "shortTitle": "沙漠仙人掌的活体水塔",
