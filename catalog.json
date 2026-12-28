@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "desert-cactus-water-storage",
+      "title": "沙漠半年不下雨，仙人掌凭什么存下几吨水还晒不干？",
+      "shortTitle": "沙漠仙人掌的活体水塔",
+      "category": "自然生物",
+      "badge": "最新 · 3D 植物剖面",
+      "duration": "01:02",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-28",
+      "summary": "仙人掌是一座会伸缩的活体手风琴水塔：暴雨一落，地表浅根网瞬间抢水并沿维管束灌满蜂窝海绵储水层，手风琴褶皱肉眼可见撑开膨胀；白天烈日下表皮气孔死死紧闭锁水，夜晚变凉才悄悄张开吸入二氧化碳。",
+      "highlights": [
+        "手风琴竖向褶皱扩容",
+        "地表浅根网瞬间抢水",
+        "海绵储水细胞蓄水",
+        "气孔昼闭夜开极限锁水"
+      ],
+      "tags": [
+        "自然生物",
+        "植物结构",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_desert_cactus.jpg",
+      "videoUrl": "./videos/desert-cactus-water-storage.mp4"
+    },
+    {
       "id": "airplane-wing-lift",
       "title": "飞机飞到万米高空，机翼怎么托起几百吨机身？",
       "shortTitle": "机翼升力与空气跑道",
