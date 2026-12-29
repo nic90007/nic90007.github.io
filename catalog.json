@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "usb-flash-electron-cage",
+      "title": "指甲盖大的 U 盘，拔掉电怎么能记住照片十年不丢？",
+      "shortTitle": "U 盘里的百亿座电子牢笼",
+      "category": "现代科技",
+      "badge": "最新 · 3D 芯片剖面",
+      "duration": "01:04",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-29",
+      "summary": "没有电池也没有转盘，U 盘的核心黑色闪存芯片里排列着上百亿座被绝缘氧化层封死的悬浮仓。存照片时高压让电子借量子隧穿效应穿墙挤进牢笼；拔掉电后电子再也穿不回绝缘墙，被锁住十年不跑——有电子记作 0，空仓记作 1，插电感应电流即可还原整张照片。",
+      "highlights": [
+        "金属外壳剖开露闪存芯片",
+        "浮栅晶体管量子隧穿穿墙",
+        "断电绝缘层锁住电子十年",
+        "0与1双仓感应电流读数"
+      ],
+      "tags": [
+        "现代科技",
+        "芯片原理",
+        "60秒3D剖面"
+      ],
+      "poster": "./assets/video_usb_flash.jpg",
+      "videoUrl": "./videos/usb-flash-electron-cage.mp4"
+    },
+    {
       "id": "sensory-jailbreak",
       "title": "人类看见的世界不到 0.0035%！当 AI 解锁 100 种新感官，宇宙究竟长什么样？",
       "shortTitle": "感官越狱：100种新感知",
