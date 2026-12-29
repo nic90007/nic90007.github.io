@@ -3,289 +3,727 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>读书与游戏小站 · 3D 科普视频、图书图解与原创 H5 小游戏</title>
-  <meta name="description" content="读书与游戏小站：原创 60 秒 3D 剖面科普短视频（圆珠笔棘轮、人耳听觉、蚊子口器）、四部读书图解与六款随手能玩的 H5 小游戏（三国志 · 九州风云、大航海纪元、雷神战机、经典俄罗斯方块、三国塔防、叠叠消）。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E03E26'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F5C531'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%2323124B'/%3E%3C/svg%3E" />
+  <title>读书与游戏小站 · 竖屏科普放映厅、图书图解与 H5 小游戏</title>
+  <meta name="description" content="读书与游戏小站：AI 未来推演与 3D 剖面科普竖屏放映厅、四部读书图解与六款免安装直玩的 H5 小游戏。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D93822'/%3E%3Cpolygon points='13,9 24,16 13,23' fill='%23F5C531'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --hero-red: #E03E26;
-      --hero-red-dark: #C8321D;
-      --accent-yellow: #F5C531;
-      --accent-gold: #EAB844;
-      --coral: #F26849;
-      --cream: #FBF7F0;
-      --card-bg: #FFFFFF;
-      --soft-pill: #F5F2EC;
-      --ink: #1A1A1A;
-      --muted: #5A564E;
-      --border: rgba(26, 26, 26, 0.08);
-      --footer-bg: #23124B;
+      --red: #D93822;
+      --red-dark: #B92B18;
+      --gold: #F5C531;
+      --cyan: #22C7DC;
+      --bg: #F8F5EF;
+      --surface: #FFFFFF;
+      --surface-soft: #F1ECE3;
+      --ink: #171614;
+      --muted: #625D55;
+      --border: rgba(23, 22, 20, 0.10);
+      --cinema-bg: #0C1017;
+      --cinema-panel: #141B26;
+      --cinema-border: rgba(255, 255, 255, 0.11);
+      --cinema-ink: #F3F6FA;
+      --cinema-muted: rgba(226, 234, 244, 0.68);
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 0;
       font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-      background: var(--cream);
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ==================== HERO (Signature Vermilion Red Block) ==================== */
-    .hero {
-      background: radial-gradient(circle at 85% 20%, #EF5A3E 0%, var(--hero-red) 58%, var(--hero-red-dark) 100%);
-      color: #FFFFFF;
-      padding: 20px 0 48px;
-      overflow: hidden;
+    /* ==================== COMPACT STICKY TOP BAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(248, 245, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .nav-bar {
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 34px;
+      gap: 14px;
+      min-height: 62px;
+      padding: 8px 0;
+      flex-wrap: wrap;
     }
-
     .brand {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent-yellow);
-      display: inline-block;
-      box-shadow: 0 0 0 4px rgba(245, 197, 49, 0.25);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-pill {
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .nav-pill:hover {
-      background: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 310px);
-      gap: 36px;
-      align-items: center;
-    }
-
-    .hero-title {
-      margin: 0 0 14px;
-      font-size: clamp(30px, 4.4vw, 48px);
-      line-height: 1.18;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.01em;
-    }
-
-    .hero-sub {
-      margin: 0 0 26px;
-      font-size: 15px;
-      line-height: 1.72;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 560px;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px 36px;
-      margin-bottom: 26px;
-    }
-    .stat-num {
-      font-size: 38px;
-      font-weight: 900;
-      color: var(--accent-yellow);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-label {
-      font-size: 12px;
-      margin-top: 6px;
-      color: rgba(255, 255, 255, 0.88);
-      font-weight: 600;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .switch-pill {
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-    .switch-pill:hover { background: rgba(255, 255, 255, 0.26); }
-    .switch-pill.active {
-      background: var(--accent-yellow);
-      border-color: var(--accent-yellow);
-      color: #1A1A1A;
-    }
-
-    .hero-status {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    /* Phone Showcase Mockup */
-    .phone-frame {
-      width: 100%;
-      max-width: 282px;
-      margin: 0 auto;
-      background: #11131A;
-      border-radius: 34px;
-      padding: 11px;
-      box-shadow: 0 24px 55px rgba(40, 6, 0, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.16);
-    }
-    .phone-screen {
-      border-radius: 24px;
-      overflow: hidden;
-      aspect-ratio: 9 / 15.2;
-      background: #14192D;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .phone-cover-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 16px;
-      color: #fff;
-      position: relative;
-    }
-    .phone-bottom-bar {
-      background: rgba(8, 10, 16, 0.88);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: #fff;
-    }
-    .phone-play-btn {
-      background: var(--accent-yellow);
-      color: #1A1A1A;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
       white-space: nowrap;
     }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--red);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(217, 56, 34, 0.28);
+    }
 
-    /* ==================== SECTION HEADERS ==================== */
-    .section {
-      padding: 52px 0 18px;
+    .channel-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
-    .section:last-of-type { padding-bottom: 68px; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .section-title {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-    }
-    .section-sub {
-      margin: 4px 0 0;
-      font-size: 14px;
+    .channel-tab {
+      border: none;
+      background: transparent;
       color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .channel-tab:hover { color: var(--ink); }
+    .channel-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(23, 22, 20, 0.16);
+    }
+    .tab-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(23, 22, 20, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+    .channel-tab.active .tab-count {
+      background: var(--red);
+      color: #FFFFFF;
     }
 
-    .filter-bar {
+    .search-wrap {
+      position: relative;
+      width: 220px;
+      flex-shrink: 0;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 30px 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(217, 56, 34, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 2px 5px;
+      display: none;
+    }
+    .search-clear.visible { display: block; }
+
+    /* ==================== CHANNEL PANELS ==================== */
+    .main-wrap { padding: 20px 0 48px; }
+    .channel-panel { display: none; }
+    .channel-panel.active { display: block; }
+
+    /* ==================== INLINE 9:16 CINEMA THEATER ==================== */
+    .theater-shell {
+      background: linear-gradient(155deg, #121822 0%, var(--cinema-bg) 100%);
+      color: var(--cinema-ink);
+      border-radius: 24px;
+      border: 1px solid var(--cinema-border);
+      box-shadow: 0 22px 48px rgba(12, 16, 23, 0.22);
+      padding: 18px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: minmax(260px, 316px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .player-column {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 540px;
+      margin: 0 auto;
+      background: #04060A;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .player-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #04060A;
+    }
+
+    /* Big unmistakable Play Button Overlay when paused/idle */
+    .player-overlay {
+      position: absolute;
+      inset: 0 0 48px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: radial-gradient(circle at center, rgba(6, 10, 16, 0.18) 0%, rgba(6, 10, 16, 0.52) 100%);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+      z-index: 3;
+    }
+    .player-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .big-play-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: rgba(217, 56, 34, 0.94);
+      color: #FFFFFF;
+      font-size: 28px;
+      padding-left: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 8px rgba(217, 56, 34, 0.24), 0 12px 28px rgba(0, 0, 0, 0.48);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .player-overlay:hover .big-play-btn {
+      transform: scale(1.08);
+      background: #EB422A;
+    }
+    .big-play-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(10, 14, 22, 0.84);
+      border: 1px solid rgba(245, 197, 49, 0.45);
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .player-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .ctrl-btn.primary {
+      background: var(--red);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(217, 56, 34, 0.34);
+    }
+    .ctrl-btn.primary:hover { background: #E9422B; transform: translateY(-1px); }
+
+    /* Theater Right Panel */
+    .theater-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+    .theater-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
+    .cinema-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(34, 199, 220, 0.14);
+      border: 1px solid rgba(34, 199, 220, 0.38);
+      color: #79EEFA;
+    }
+    .cinema-dur {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .theater-title {
+      margin: 0 0 8px;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 900;
+      line-height: 1.34;
+      letter-spacing: -0.01em;
+    }
+    .theater-summary {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--cinema-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .highlight-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .highlight-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #D8E6F2;
+    }
+
+    /* Compact Up-Next Playlist inside Theater */
+    .playlist-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--cinema-border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+    .playlist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .autoplay-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--cinema-muted);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .autoplay-toggle input { accent-color: var(--red); cursor: pointer; }
+
+    .playlist-scroll {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 268px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .playlist-scroll::-webkit-scrollbar { width: 6px; }
+    .playlist-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    .pl-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cinema-ink);
+      text-align: left;
+      transition: background 0.14s ease, border-color 0.14s ease;
+      min-width: 0;
+    }
+    .pl-item:hover {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .pl-item.active {
+      background: rgba(217, 56, 34, 0.20);
+      border-color: rgba(245, 197, 49, 0.65);
+    }
+    .pl-thumb {
+      width: 34px;
+      height: 46px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #05070B;
+    }
+    .pl-text { min-width: 0; flex: 1; }
+    .pl-name {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pl-sub {
+      font-size: 10.5px;
+      color: var(--cinema-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pl-item.active .pl-sub { color: var(--gold); font-weight: 700; }
+
+    .theater-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==================== COMPACT DIRECTORY HEADER & FILTERS ==================== */
+    .dir-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dir-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dir-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .dir-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
     .filter-chip {
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #FFFFFF;
+      background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.15s ease;
     }
+    .filter-chip:hover { border-color: var(--ink); color: var(--ink); }
     .filter-chip.active {
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
     }
+    .filter-chip span {
+      font-size: 11px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* ==================== BOOK CARDS (4-Column Grid) ==================== */
+    /* ==================== COMPACT VIDEO GRID (4-Col, Short Height!) ==================== */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .vcard {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(23, 22, 20, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .vcard:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(23, 22, 20, 0.11);
+      border-color: rgba(217, 56, 34, 0.35);
+    }
+    .vcard.playing {
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(217, 56, 34, 0.18), 0 10px 22px rgba(217, 56, 34, 0.12);
+    }
+
+    .vcard-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3.4;
+      background: #080C12;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vcard-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .vcard:hover .vcard-thumb img { transform: scale(1.05); }
+    .vcard-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 10, 16, 0.45) 0%, rgba(6, 10, 16, 0.12) 50%, rgba(6, 10, 16, 0.72) 100%);
+      pointer-events: none;
+    }
+    .vcard-badges {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      right: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 2;
+    }
+    .vcard-cat {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(10, 14, 22, 0.78);
+      color: #88F0FF;
+      border: 1px solid rgba(136, 240, 255, 0.34);
+      backdrop-filter: blur(4px);
+    }
+    .vcard-dur {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(10, 14, 22, 0.82);
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .vcard-play-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(217, 56, 34, 0.90);
+      border: 2px solid var(--gold);
+      color: #FFFFFF;
+      font-size: 18px;
+      padding-left: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .vcard:hover .vcard-play-dot {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: #EC432B;
+    }
+    .vcard-now {
+      position: absolute;
+      left: 9px;
+      bottom: 8px;
+      z-index: 2;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #171614;
+      display: none;
+    }
+    .vcard.playing .vcard-now { display: inline-block; }
+
+    .vcard-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .vcard-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 38px;
+    }
+    .vcard-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .vbtn-play {
+      border: none;
+      background: var(--red);
+      color: #FFFFFF;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      transition: filter 0.14s ease;
+    }
+    .vbtn-play:hover { filter: brightness(1.08); }
+    .vbtn-sub {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .vbtn-sub:hover { background: #E6DFD3; }
+
+    /* Pagination Bar */
+    .pager-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pager-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+    .pager-btn:hover:not(:disabled) { border-color: var(--ink); background: var(--surface-soft); }
+    .pager-btn:disabled { opacity: 0.4; cursor: default; }
+    .pager-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .pager-info { font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 0 6px; }
+
+    /* ==================== BOOKS GRID ==================== */
     .books-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
-
     .book-card {
-      background: var(--card-bg);
+      background: var(--surface);
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(35, 18, 75, 0.05);
+      box-shadow: 0 6px 20px rgba(23, 22, 20, 0.05);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .book-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 32px rgba(35, 18, 75, 0.11);
-    }
-
+    .book-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(23, 22, 20, 0.11); }
     .book-cover {
-      height: 224px;
+      height: 204px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -297,585 +735,249 @@
     .cover-forest { background: linear-gradient(155deg, #173429 0%, #0D1E18 100%); color: #FFF; }
     .cover-amber { background: linear-gradient(155deg, #E8C089 0%, #D9A86C 100%); color: #1A1A1A; }
     .cover-yellow { background: linear-gradient(155deg, #FBD84A 0%, #F2C029 100%); color: #1A1A1A; }
-
-    .cover-art {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-    }
+    .cover-art { display: flex; align-items: center; justify-content: center; flex: 1; }
     .cover-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
     }
     .cover-navy .cover-badge { background: #F5C531; color: #1A1A1A; }
     .cover-forest .cover-badge { background: #9CE05D; color: #112419; }
     .cover-amber .cover-badge { background: #1A1A1A; color: #F7DEC0; }
     .cover-yellow .cover-badge { background: #1A1A1A; color: #FBD84A; }
-
-    .cover-headline {
-      font-size: 18px;
-      font-weight: 900;
-      line-height: 1.25;
-      margin: 0;
-    }
-    .cover-sub {
-      font-size: 11px;
-      opacity: 0.85;
-      margin-top: 4px;
-      line-height: 1.38;
-    }
-
-    .book-body {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .book-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
-    .book-author {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 4px 0 9px;
-    }
-    .book-summary {
-      font-size: 13px;
-      color: #36332D;
-      margin: 0 0 14px;
-      flex: 1;
-    }
-
+    .cover-headline { font-size: 17px; font-weight: 900; line-height: 1.25; margin: 0; }
+    .cover-sub { font-size: 11px; opacity: 0.85; margin-top: 3px; line-height: 1.35; }
+    .book-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .book-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .book-author { font-size: 11.5px; color: var(--muted); margin: 4px 0 8px; }
+    .book-summary { font-size: 12.5px; color: #36332D; margin: 0 0 12px; flex: 1; }
     .btn-primary-red {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--hero-red);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 800;
-      border: none;
-      margin-bottom: 8px;
-      transition: filter 0.15s ease;
+      display: block; width: 100%; text-align: center; padding: 9px 12px;
+      border-radius: 11px; background: var(--red); color: #FFFFFF;
+      font-size: 12.5px; font-weight: 800; border: none; margin-bottom: 7px;
+      transition: filter 0.14s ease;
     }
     .btn-primary-red:hover { filter: brightness(1.08); }
-
-    .book-sub-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
+    .book-sub-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .btn-soft {
-      display: block;
-      text-align: center;
-      padding: 8px 6px;
-      border-radius: 10px;
-      background: var(--soft-pill);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      transition: background 0.15s ease;
+      display: block; text-align: center; padding: 7px 6px;
+      border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; color: var(--ink);
     }
-    .btn-soft:hover { background: #EBE6DC; }
+    .btn-soft:hover { background: #E6DFD3; }
 
-    /* ==================== GAME CARDS (Rich Illustrated Cards) ==================== */
+    /* ==================== GAMES GRID ==================== */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 16px;
     }
-
     .game-card {
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       color: #FFFFFF;
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(130px, 0.9fr);
-      min-height: 256px;
+      grid-template-columns: minmax(0, 1.48fr) minmax(120px, 0.88fr);
+      min-height: 228px;
       position: relative;
-      box-shadow: 0 12px 30px rgba(17, 15, 36, 0.14);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 26px rgba(17, 15, 28, 0.13);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .game-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 38px rgba(17, 15, 36, 0.22);
-    }
+    .game-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(17, 15, 28, 0.20); }
     .game-card.featured {
       grid-column: span 2;
       grid-template-columns: minmax(0, 1.25fr) minmax(240px, 1fr);
-      min-height: 278px;
+      min-height: 248px;
     }
-
     .game-ocean { background: linear-gradient(135deg, #0D2947 0%, #07192E 100%); }
-    .game-sky { background: linear-gradient(135deg, #0C2342 0%, #101A34 60%, #1E183B 100%); }
+    .game-sky { background: linear-gradient(135deg, #0C2342 0%, #101A34 60%, #17203A 100%); }
     .game-indigo { background: linear-gradient(135deg, #252A3D 0%, #161A28 100%); }
     .game-maroon { background: linear-gradient(135deg, #6B1F16 0%, #4A130D 100%); }
     .game-forest { background: linear-gradient(135deg, #0F3528 0%, #092119 100%); }
-
-    .game-content {
-      padding: 24px 24px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 2;
-    }
+    .game-content { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; }
     .game-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(245, 197, 49, 0.20);
-      border: 1px solid rgba(245, 197, 49, 0.55);
-      color: #FBD965;
-      margin-bottom: 10px;
-      width: fit-content;
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px;
+      border-radius: 999px; background: rgba(245, 197, 49, 0.20);
+      border: 1px solid rgba(245, 197, 49, 0.55); color: #FBD965;
+      margin-bottom: 8px; width: fit-content;
     }
-    .game-title {
-      margin: 0 0 8px;
-      font-size: 20px;
-      line-height: 1.3;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-    .game-card.featured .game-title { font-size: 26px; }
-    .game-desc {
-      margin: 0 0 8px;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.90);
-      line-height: 1.62;
-    }
-    .game-intro {
-      margin: 0 0 12px;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.72);
-      line-height: 1.58;
-    }
-
-    .game-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .game-title { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 900; }
+    .game-card.featured .game-title { font-size: 24px; }
+    .game-desc { margin: 0 0 10px; font-size: 13px; color: rgba(255, 255, 255, 0.88); line-height: 1.56; }
+    .game-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .game-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.92);
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.92);
     }
-
-    .game-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 9px;
-    }
+    .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn-game {
-      padding: 9px 18px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 800;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 800;
+      border: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn-game:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-game-gold { background: var(--accent-gold); color: #1E1605; }
+    .btn-game-gold { background: #EAB844; color: #1E1605; }
     .btn-game-cyan { background: #38BDF8; color: #051B2C; }
-    .btn-game-coral { background: var(--coral); color: #FFFFFF; }
-
+    .btn-game-coral { background: #F26849; color: #FFFFFF; }
     .btn-game-ghost {
-      padding: 8px 13px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background 0.15s ease;
+      padding: 7px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF;
+      font-size: 12px; font-weight: 700;
     }
     .btn-game-ghost:hover { background: rgba(255, 255, 255, 0.22); }
-
-    .game-visual {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .game-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .game-visual { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .game-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .game-visual-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #0D2947 0%, rgba(13, 41, 71, 0.18) 38%, rgba(7, 25, 46, 0.12) 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, #0D2947 0%, rgba(13, 41, 71, 0.16) 38%, rgba(7, 25, 46, 0.10) 100%);
       pointer-events: none;
     }
 
-    /* ==================== MODAL (Full Game Description & Controls) ==================== */
+    /* ==================== MODALS (FLOATING VIDEO WINDOW & GAME DETAIL) ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 12, 22, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 10, 16, 0.78);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 100;
+      padding: 16px;
+      z-index: 120;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 560px;
-      background: #FFFFFF;
-      color: var(--ink);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .modal-close {
-      background: var(--soft-pill);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .modal-box {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
-    .modal-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--hero-red);
-      margin-bottom: 4px;
-      letter-spacing: 0.04em;
-    }
 
-    /* ==================== 3D CUTAWAY VIDEO CARDS ==================== */
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .video-card {
-      background: linear-gradient(160deg, #131D29 0%, #0A1018 100%);
-      color: #FFFFFF;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(110, 210, 255, 0.16);
-      box-shadow: 0 14px 34px rgba(10, 16, 28, 0.16);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .video-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 22px 44px rgba(10, 16, 28, 0.26);
-      border-color: rgba(108, 242, 255, 0.42);
-    }
-
-    .video-poster-wrap {
-      position: relative;
-      aspect-ratio: 9 / 12.2;
-      background: #04060A;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .video-poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .video-card:hover .video-poster-wrap img {
-      transform: scale(1.04);
-    }
-    .video-poster-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(4, 6, 10, 0.42) 0%, rgba(4, 6, 10, 0.08) 42%, rgba(10, 16, 24, 0.92) 100%);
-      pointer-events: none;
-    }
-    .video-top-badges {
-      position: absolute;
-      top: 13px;
-      left: 13px;
-      right: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 2;
-    }
-    .video-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(12, 22, 34, 0.78);
-      border: 1px solid rgba(108, 242, 255, 0.42);
-      color: #7CF3FF;
-      backdrop-filter: blur(6px);
-    }
-    .video-duration {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(4, 6, 10, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #F5C531;
-      font-variant-numeric: tabular-nums;
-    }
-    .video-play-circle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: rgba(12, 22, 34, 0.74);
-      border: 2px solid rgba(108, 242, 255, 0.75);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.42);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-size: 22px;
-      padding-left: 4px;
-      z-index: 2;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .video-card:hover .video-play-circle {
-      transform: translate(-50%, -50%) scale(1.1);
-      background: rgba(224, 62, 38, 0.92);
-      border-color: #F5C531;
-    }
-    .video-poster-title {
-      position: absolute;
-      left: 13px;
-      right: 13px;
-      bottom: 11px;
-      z-index: 2;
-      font-size: 15.5px;
-      font-weight: 900;
-      line-height: 1.32;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-    }
-
-    .video-body {
-      padding: 13px 14px 15px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .video-summary {
-      margin: 0 0 11px;
-      font-size: 12.5px;
-      line-height: 1.58;
-      color: rgba(235, 243, 252, 0.82);
-      flex: 1;
-    }
-    .video-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-    .video-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(108, 242, 255, 0.11);
-      border: 1px solid rgba(108, 242, 255, 0.22);
-      color: #B8F4FF;
-    }
-    .video-actions {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 7px;
-    }
-    .btn-video-play {
-      padding: 8px 8px;
-      border-radius: 11px;
-      border: none;
-      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 100%);
-      color: #051624;
-      font-size: 12px;
-      font-weight: 900;
-      text-align: center;
-      white-space: nowrap;
-      transition: filter 0.15s ease, transform 0.12s ease;
-    }
-    .btn-video-play:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-video-dl {
-      padding: 8px 6px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-align: center;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .btn-video-dl:hover { background: rgba(255, 255, 255, 0.20); }
-
-    /* Phone cover image support for Hero 3D Video preview */
-    .phone-poster-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-    .phone-poster-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(4, 6, 10, 0.45) 0%, rgba(4, 6, 10, 0.12) 45%, rgba(4, 6, 10, 0.90) 100%);
-      z-index: 1;
-    }
-    .phone-cover-wrap > .phone-z { position: relative; z-index: 2; }
-
-    /* ==================== CINEMA VIDEO PLAYER MODAL ==================== */
     .video-modal-card {
       width: 100%;
-      max-width: 820px;
-      background: #0D141F;
+      max-width: 860px;
+      background: #0D121A;
       color: #FFFFFF;
-      border: 1px solid rgba(108, 242, 255, 0.24);
-      border-radius: 24px;
-      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 18px;
       box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
       display: grid;
       grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-      gap: 22px;
-      align-items: stretch;
+      gap: 20px;
       max-height: 92vh;
       overflow-y: auto;
     }
-    .video-stage {
+    .modal-video-stage {
       background: #04060A;
-      border-radius: 16px;
+      border-radius: 15px;
       overflow: hidden;
       aspect-ratio: 9 / 16;
       max-height: 76vh;
       margin: 0 auto;
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .video-stage video {
+    .modal-video-stage video {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
       background: #04060A;
     }
-    .video-modal-side {
+    .modal-video-side {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
     }
-    .video-modal-close {
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-close-dark {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
       border-radius: 10px;
       padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       white-space: nowrap;
     }
-    .video-modal-close:hover { background: rgba(255, 255, 255, 0.22); }
-    .video-modal-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.65;
-      color: rgba(235, 243, 252, 0.88);
-    }
-    .video-playlist {
+    .modal-close-dark:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .modal-playlist-scroll {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
-    .video-playlist-item {
+    .modal-pl-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       text-align: left;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       background: rgba(255, 255, 255, 0.05);
       color: rgba(255, 255, 255, 0.88);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      transition: all 0.15s ease;
     }
-    .video-playlist-item:hover { background: rgba(255, 255, 255, 0.12); }
-    .video-playlist-item.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(108, 242, 255, 0.55);
-      color: #7CF3FF;
+    .modal-pl-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .modal-pl-btn.active {
+      background: rgba(217, 56, 34, 0.24);
+      border-color: rgba(245, 197, 49, 0.65);
+      color: var(--gold);
     }
 
-    /* ==================== FOOTER (Deep Indigo Bar) ==================== */
-    .footer {
-      background: var(--footer-bg);
-      color: rgba(255, 255, 255, 0.80);
-      padding: 24px 0;
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin: 10px 0;
       font-size: 13px;
+      line-height: 1.62;
+    }
+    .modal-label { font-size: 11px; font-weight: 800; color: var(--red); margin-bottom: 3px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      background: #161513;
+      color: rgba(248, 245, 239, 0.72);
+      padding: 20px 0;
+      font-size: 12.5px;
     }
     .footer-inner {
       display: flex;
@@ -886,145 +988,206 @@
     }
 
     /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 960px) {
-      .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1024px) {
+      .theater-shell { grid-template-columns: minmax(240px, 285px) minmax(0, 1fr); gap: 16px; }
+      .playlist-scroll { grid-template-columns: 1fr; }
+      .videos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .games-grid { grid-template-columns: 1fr; }
-      .game-card.featured { grid-column: span 1; grid-template-columns: 1.2fr 0.9fr; }
     }
-    @media (max-width: 720px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .phone-frame { max-width: 248px; }
-      .videos-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .topbar-inner { gap: 8px; }
+      .search-wrap { width: 100%; order: 3; }
+      .channel-tabs { width: 100%; justify-content: space-between; }
+      .channel-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; }
+      .theater-shell { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+      .player-viewport { max-width: 290px; max-height: 54vh; }
+      .playlist-scroll { max-height: 196px; }
+      .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .vcard-body { padding: 9px; gap: 7px; }
+      .vcard-title { font-size: 12.5px; min-height: 35px; }
+      .vcard-actions { grid-template-columns: 1fr auto; }
+      .vbtn-dl-icon { display: none; }
       .video-modal-card { grid-template-columns: 1fr; padding: 14px; }
-      .video-stage { max-width: 300px; max-height: 62vh; }
-      .game-card, .game-card.featured { grid-template-columns: 1fr; min-height: auto; }
-      .game-visual { height: 156px; order: -1; }
-      .game-visual-overlay {
-        background: linear-gradient(0deg, rgba(13, 41, 71, 0.95) 0%, rgba(13, 41, 71, 0.15) 60%);
-      }
+      .modal-video-stage { max-width: 290px; max-height: 60vh; }
       .books-grid { grid-template-columns: 1fr; }
+      .games-grid { grid-template-columns: 1fr; }
+      .game-card, .game-card.featured { grid-column: span 1; grid-template-columns: 1fr; min-height: auto; }
+      .game-visual { height: 150px; order: -1; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HERO HEADER -->
-  <header class="hero">
-    <div class="container">
-      <nav class="nav-bar">
-        <a href="#" class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>读书与游戏小站</span>
-        </a>
-        <div class="nav-links">
-          <a href="#videos" class="nav-pill">3D 科普视频</a>
-          <a href="#books" class="nav-pill">图书解说</a>
-          <a href="#games" class="nav-pill">小游戏</a>
-        </div>
+  <!-- COMPACT STICKY NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#videos" class="brand" id="brandHome">
+        <span class="brand-icon" aria-hidden="true">▶</span>
+        <span>读书与游戏小站</span>
+      </a>
+
+      <nav class="channel-tabs" role="tablist" aria-label="站点频道">
+        <button type="button" class="channel-tab active" data-channel="videos" role="tab" aria-selected="true">
+          <span>🎬 视频放映厅</span>
+          <span class="tab-count" id="countVideos">16</span>
+        </button>
+        <button type="button" class="channel-tab" data-channel="books" role="tab" aria-selected="false">
+          <span>📖 图书图解</span>
+          <span class="tab-count" id="countBooks">4</span>
+        </button>
+        <button type="button" class="channel-tab" data-channel="games" role="tab" aria-selected="false">
+          <span>🎮 小游戏</span>
+          <span class="tab-count" id="countGames">6</span>
+        </button>
       </nav>
 
-      <div class="hero-grid">
-        <div>
-          <h1 id="heroTitle" class="hero-title">三部 3D 剖面科普视频、<br />四本图书图解与六款小游戏</h1>
-          <p id="heroSub" class="hero-sub">
-            原创 60 秒 3D 剖面科普短视频、竖屏读书图解视频，以及手机与电脑免安装直玩的 H5 小游戏。看懂身边事物的隐藏结构，看累了就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。
-          </p>
-
-          <div class="hero-stats">
-            <div>
-              <div id="statVideos" class="stat-num">3</div>
-              <div class="stat-label">部 3D 科普视频</div>
-            </div>
-            <div>
-              <div id="statBooks" class="stat-num">4</div>
-              <div class="stat-label">部图解视频</div>
-            </div>
-            <div>
-              <div id="statPages" class="stat-num">194</div>
-              <div class="stat-label">页图解</div>
-            </div>
-            <div>
-              <div id="statGames" class="stat-num">6</div>
-              <div class="stat-label">款小游戏</div>
-            </div>
-          </div>
-
-          <div id="heroBookPills" class="hero-pills"></div>
-          <div id="heroStatus" class="hero-status">正在展示：《按一下圆珠笔，笔芯怎么知道该出还是该缩？》3D 机械剖面 · 01:07</div>
-        </div>
-
-        <div class="phone-frame" aria-label="竖屏视频预览手机框">
-          <div class="phone-screen">
-            <div id="phoneCover" class="phone-cover-wrap cover-navy"></div>
-            <div class="phone-bottom-bar">
-              <span id="phoneMeta">3D 科普 · 01:07</span>
-              <a id="phoneLink" href="#videos" class="phone-play-btn">立即播放 ▶</a>
-            </div>
-          </div>
-        </div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="搜索视频 / 图书 / 游戏..." aria-label="站内搜索" />
+        <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
       </div>
     </div>
   </header>
 
-  <!-- SECTION 1: 3D CUTAWAY SCIENCE VIDEOS -->
-  <section id="videos" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">3D 剖面科普视频</h2>
-          <p class="section-sub">60 秒 9:16 竖屏高清 3D 剖切动画，带配音与逐词动态字幕。点击封面直接站内播放，也可下载 MP4 保存。</p>
+  <main class="container main-wrap">
+
+    <!-- ==================== CHANNEL 1: VIDEOS (INLINE THEATER + COMPACT PAGINATED DIRECTORY) ==================== -->
+    <section id="panel-videos" class="channel-panel active">
+
+      <!-- INLINE 9:16 CINEMA PLAYER STAGE -->
+      <div class="theater-shell" id="theaterStage" aria-label="站内竖屏视频播放窗口">
+        <div class="player-column">
+          <div class="player-viewport">
+            <video id="stagePlayer" controls playsinline webkit-playsinline preload="metadata"></video>
+            <div id="stageOverlay" class="player-overlay" role="button" tabindex="0" aria-label="播放当前视频">
+              <div class="big-play-btn" aria-hidden="true">▶</div>
+              <div class="big-play-label" id="stageOverlayLabel">点击立即播放</div>
+            </div>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="ctrl-btn" id="btnPrevVid" title="上一集">⏮ 上一集</button>
+            <button type="button" class="ctrl-btn primary" id="btnTogglePlay">▶ 立即播放</button>
+            <button type="button" class="ctrl-btn" id="btnNextVid" title="下一集">下一集 ⏭</button>
+          </div>
         </div>
-        <div class="filter-bar" id="videoFilterBar">
-          <button type="button" class="filter-chip active" data-video-filter="all">全部视频</button>
-          <button type="button" class="filter-chip" data-video-filter="现代科技">现代科技</button>
-          <button type="button" class="filter-chip" data-video-filter="机械原理">机械原理</button>
-          <button type="button" class="filter-chip" data-video-filter="人体奥秘">人体奥秘</button>
-          <button type="button" class="filter-chip" data-video-filter="自然生物">自然生物</button>
+
+        <div class="theater-info">
+          <div>
+            <div class="theater-meta-row">
+              <div class="badge-row">
+                <span class="cinema-badge" id="stageCategory">AI未来</span>
+                <span class="cinema-dur" id="stageDuration">02:26 · 1080×1920 竖屏</span>
+              </div>
+              <div class="theater-footer-actions">
+                <button type="button" class="ctrl-btn" id="btnPopout">⛶ 弹窗大屏</button>
+                <a id="stageDownload" href="#" download class="ctrl-btn">⬇ 下载 MP4</a>
+              </div>
+            </div>
+            <h1 class="theater-title" id="stageTitle">正在加载片单...</h1>
+            <p class="theater-summary" id="stageSummary"></p>
+            <div class="highlight-chips" id="stageHighlights"></div>
+          </div>
+
+          <div class="playlist-panel">
+            <div class="playlist-head">
+              <span id="playlistHeading">选集连播列表（16）</span>
+              <label class="autoplay-toggle">
+                <input type="checkbox" id="autoNextCheck" checked />
+                <span>播完自动连播</span>
+              </label>
+            </div>
+            <div id="theaterPlaylist" class="playlist-scroll"></div>
+          </div>
         </div>
       </div>
-      <div id="videosGrid" class="videos-grid"></div>
-    </div>
-  </section>
 
-  <!-- SECTION 2: BOOKS -->
-  <section id="books" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">图书解说</h2>
-          <p class="section-sub">点封面先看精华版；想细看，就翻图解，或者看完整版（跳转原互动播放页）。</p>
+      <!-- COMPACT CATEGORIZED & PAGINATED VIDEO DIRECTORY -->
+      <div class="dir-head">
+        <div class="dir-title-wrap">
+          <h2 class="dir-title">全部视频目录</h2>
+          <span class="dir-hint" id="videoDirHint">点击卡片即可在上方窗口直接播放，或点「窗口」独立放大观看</span>
+        </div>
+      </div>
+
+      <div id="videoFilterBar" class="filter-strip"></div>
+      <div id="videosGrid" class="videos-grid"></div>
+      <div id="videoPager" class="pager-bar"></div>
+    </section>
+
+    <!-- ==================== CHANNEL 2: BOOKS ==================== -->
+    <section id="panel-books" class="channel-panel">
+      <div class="dir-head">
+        <div class="dir-title-wrap">
+          <h2 class="dir-title">图书解说与视觉图解</h2>
+          <span class="dir-hint" id="booksDirHint">精选 4 本书共 194 页图解，点封面先看精华版或翻阅完整图文</span>
         </div>
       </div>
       <div id="booksGrid" class="books-grid"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 3: GAMES -->
-  <section id="games" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">小游戏</h2>
-          <p class="section-sub">手机竖屏玩最顺手，电脑上也能用键盘或鼠标操作。点「玩法介绍」可查看详细说明与操作按键。</p>
+    <!-- ==================== CHANNEL 3: GAMES ==================== -->
+    <section id="panel-games" class="channel-panel">
+      <div class="dir-head">
+        <div class="dir-title-wrap">
+          <h2 class="dir-title">免安装 H5 小游戏</h2>
+          <span class="dir-hint">手机竖屏触控与电脑键鼠均可直玩，点「玩法介绍」查看详细说明</span>
         </div>
-        <div class="filter-bar" id="gameFilterBar">
+        <div class="filter-strip" id="gameFilterBar" style="margin-bottom:0;">
           <button type="button" class="filter-chip active" data-game-filter="all">全部游戏</button>
-          <button type="button" class="filter-chip" data-game-filter="github">GitHub Pages 独立新作</button>
+          <button type="button" class="filter-chip" data-game-filter="github">GitHub 独立新作</button>
           <button type="button" class="filter-chip" data-game-filter="archive">原站精选</button>
         </div>
       </div>
       <div id="gamesGrid" class="games-grid"></div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div id="footerLeft">3D 科普视频为 Three.js 实时渲染原创，图书解说根据原书整理，游戏均为纯前端 H5 制作。</div>
+      <div id="footerLeft">原创 AI 未来推演与 3D 科普视频、图书图解与纯前端 H5 小游戏。</div>
       <div id="footerRight">GitHub Pages 驱动 · 发布新作自动同步更新</div>
     </div>
   </footer>
+
+  <!-- FLOATING 9:16 CINEMA POPOUT MODAL -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-card">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="modal-video-stage">
+          <video id="modalPlayer" controls playsinline webkit-playsinline preload="metadata"></video>
+        </div>
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="modalPrevBtn">⏮ 上一集</button>
+          <button type="button" class="ctrl-btn primary" id="modalToggleBtn">▶ 播放</button>
+          <button type="button" class="ctrl-btn" id="modalNextBtn">下一集 ⏭</button>
+        </div>
+      </div>
+
+      <div class="modal-video-side">
+        <div>
+          <div class="modal-head">
+            <div>
+              <span id="videoModalBadge" class="cinema-badge" style="display:inline-block;margin-bottom:8px;"></span>
+              <h3 id="videoModalTitle" style="margin:0;font-size:19px;font-weight:900;line-height:1.35;"></h3>
+            </div>
+            <button id="videoModalCloseBtn" type="button" class="modal-close-dark">✕ 关闭</button>
+          </div>
+          <div id="videoModalMeta" style="font-size:12px;color:rgba(255,255,255,0.62);margin:6px 0 10px;"></div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:13px;padding:11px 13px;font-size:12.5px;line-height:1.6;color:rgba(235,243,252,0.88);" id="videoModalSummary"></div>
+          <div id="videoModalHighlights" class="highlight-chips" style="margin-top:10px;"></div>
+          <div style="margin-top:12px;">
+            <div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:6px;">快速切换其他视频</div>
+            <div id="videoModalPlaylist" class="modal-playlist-scroll"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="videoModalDownload" href="#" download class="ctrl-btn primary" style="flex:1;">⬇ 下载高清 MP4</a>
+          <a id="videoModalOpenRaw" href="#" target="_blank" rel="noopener noreferrer" class="ctrl-btn">新标签页播放 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- GAME DETAIL MODAL -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1032,11 +1195,11 @@
       <div class="modal-head">
         <div>
           <span id="modalBadge" style="display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#F5C531;color:#1A1A1A;margin-bottom:6px;"></span>
-          <h3 id="modalTitle" style="margin:0;font-size:22px;font-weight:900;"></h3>
+          <h3 id="modalTitle" style="margin:0;font-size:21px;font-weight:900;"></h3>
         </div>
         <button id="modalCloseBtn" type="button" class="modal-close">关闭</button>
       </div>
-      <p id="modalDesc" style="margin:0 0 10px;font-size:14px;color:#2E2B26;"></p>
+      <p id="modalDesc" style="margin:8px 0;font-size:13.5px;color:#2E2B26;"></p>
       <div class="modal-box">
         <div class="modal-label">详细介绍与特色</div>
         <div id="modalIntro"></div>
@@ -1045,44 +1208,10 @@
         <div class="modal-label">操作说明</div>
         <div id="modalControls"></div>
       </div>
-      <div id="modalTags" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px;"></div>
+      <div id="modalTags" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a id="modalPlayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-red" style="flex:1;margin:0;padding:11px 16px;">立即开始游玩 ↗</a>
-        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft" style="padding:11px 16px;display:none;">查看 GitHub 源码</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 9:16 CINEMA VIDEO PLAYER MODAL -->
-  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-    <div class="video-modal-card">
-      <div class="video-stage">
-        <video id="cinemaPlayer" controls playsinline preload="metadata"></video>
-      </div>
-      <div class="video-modal-side">
-        <div>
-          <div class="modal-head">
-            <div>
-              <span id="videoModalBadge" class="video-badge" style="display:inline-block;margin-bottom:8px;"></span>
-              <h3 id="videoModalTitle" style="margin:0;font-size:20px;font-weight:900;line-height:1.32;"></h3>
-            </div>
-            <button id="videoModalCloseBtn" type="button" class="video-modal-close">关闭</button>
-          </div>
-          <div id="videoModalMeta" style="font-size:12px;color:rgba(255,255,255,0.62);margin:6px 0 12px;"></div>
-          <div class="video-modal-box">
-            <div style="font-size:11.5px;font-weight:800;color:#7CF3FF;margin-bottom:4px;letter-spacing:0.04em;">核心原理看点</div>
-            <div id="videoModalSummary"></div>
-          </div>
-          <div id="videoModalHighlights" class="video-tags" style="margin-top:12px;"></div>
-          <div style="margin-top:14px;">
-            <div style="font-size:11.5px;font-weight:800;color:#F5C531;margin-bottom:8px;letter-spacing:0.04em;">连播列表 · 切换其他 3D 科普视频</div>
-            <div id="videoModalPlaylist" class="video-playlist"></div>
-          </div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a id="videoModalDownload" href="#" download class="btn-video-play" style="flex:1;">⬇ 下载高清 MP4</a>
-          <a id="videoModalOpenRaw" href="#" target="_blank" rel="noopener noreferrer" class="btn-video-dl">新标签页打开 ↗</a>
-        </div>
+        <a id="modalPlayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-red" style="flex:1;margin:0;padding:10px 16px;">立即开始游玩 ↗</a>
+        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft" style="padding:10px 16px;display:none;">GitHub 源码</a>
       </div>
     </div>
   </div>
@@ -1091,391 +1220,457 @@
     (() => {
       'use strict';
 
-      // Embedded fallback snapshot in case page is opened via local file:// without HTTP fetch
-      const FALLBACK_CATALOG = {
-        site: {
-          title: '读书与游戏小站',
-          subtitle: '原创 60 秒 3D 剖面科普短视频、竖屏读书图解视频，以及手机与电脑免安装直玩的 H5 小游戏。看懂身边事物的隐藏结构，看累了就去玩一局三国志 · 九州风云、大航海纪元、雷神战机或者经典俄罗斯方块。',
-          footerLeft: '3D 科普视频为 Three.js 实时渲染原创，图书解说根据原书整理，游戏均为纯前端 H5 制作。',
-          footerRight: 'GitHub Pages 驱动 · 发布新作自动同步更新'
-        },
-        videos: [
-          {
-            id: 'under-display-fingerprint',
-            title: '手机指纹一碰解锁，屏下怎么看清你的指纹？',
-            shortTitle: '屏下光学指纹解锁',
-            category: '现代科技',
-            badge: '最新 · 3D 光学剖面',
-            duration: '01:01',
-            resolution: '1080×1920 竖屏',
-            summary: '手指压上玻璃瞬间，OLED 屏幕全亮充当补光灯；指纹脊谷反射出的明暗光线穿过像素微米缝隙，经微透镜聚焦到屏下 CMOS 传感器拍出高清指纹照，不到半秒完成解锁。',
-            highlights: ['OLED屏幕自打光', '指纹脊谷明暗反射', '穿透像素微米缝隙', '微透镜聚焦CMOS成像'],
-            tags: ['现代科技', '光学原理', '60秒3D剖面'],
-            poster: './assets/video_under_display_fingerprint.jpg',
-            videoUrl: './videos/under-display-fingerprint.mp4'
-          },
-          {
-            id: 'ballpoint-pen-cam',
-            title: '按一下圆珠笔，笔芯怎么知道该出还是该缩？',
-            shortTitle: '圆珠笔的机械记忆',
-            category: '机械原理',
-            badge: '最新 · 3D 机械剖面',
-            duration: '01:07',
-            resolution: '1080×1920 竖屏',
-            summary: '没有芯片也没有电池，只靠推杆斜齿、旋转棘轮、高低卡槽和一根弹簧，把直上直下的推力变成循环旋转的机械状态记忆。',
-            highlights: ['带斜齿推杆', '45° 旋转棘轮', '深浅交替卡槽', '复位弹簧回弹'],
-            tags: ['机械原理', '凸轮棘轮', '60秒3D剖面'],
-            poster: './assets/video_ballpoint_pen.jpg',
-            videoUrl: './videos/ballpoint-pen-cam.mp4'
-          },
-          {
-            id: 'human-ear-sound-to-electricity',
-            title: '耳朵是怎么把声音变成电信号的？',
-            shortTitle: '人耳传声与听觉编码',
-            category: '人体奥秘',
-            badge: '精选 · 3D 解剖剖面',
-            duration: '01:07',
-            resolution: '1080×1920 竖屏',
-            summary: '从声波撞击鼓膜、人体最小的三块听小骨杠杆放大，到耳蜗液体掀起行波拨动数万根毛细胞，瞬间转化为发往大脑的神经电脉冲。',
-            highlights: ['鼓膜共振', '听小骨杠杆放大', '耳蜗基底膜行波', '毛细胞离子通道放电'],
-            tags: ['人体奥秘', '听觉神经', '60秒3D剖面'],
-            poster: './assets/video_human_ear.jpg',
-            videoUrl: './videos/human-ear-sound-to-electricity.mp4'
-          },
-          {
-            id: 'mosquito-six-needles',
-            title: '蚊子叮你时，其实往你皮肤里插了 6 根针？',
-            shortTitle: '蚊子口器的 6 根微针',
-            category: '自然生物',
-            badge: '热门 · 3D 微观剖面',
-            duration: '01:06',
-            resolution: '1080×1920 竖屏',
-            summary: '蚊子的嘴不是一根直吸管，而是自带“刀锯、撑开器、麻药注射管和探血吸管”的 6 根精密微针手术套装，难怪叮完你才觉得痒。',
-            highlights: ['下唇外鞘后折', '锯齿微针无痛切开', '弯曲吸管精准寻血', '抗凝唾液双向同步'],
-            tags: ['自然生物', '微观解剖', '60秒3D剖面'],
-            poster: './assets/video_mosquito_needles.jpg',
-            videoUrl: './videos/mosquito-six-needles.mp4'
-          }
-        ],
-        books: [
-          { id: 'alchemy', title: '炼金时代', englishTitle: 'The Age of Alchemy', author: 'Kit Chapman 著 · Profile Books 2026', coverBadge: '读书图解', coverHeadline: '炼金时代', coverSub: '从篝火到元素周期表：化学是怎样被一代代“炼”出来的', coverTheme: 'navy', summary: '从古埃及配方、炼丹炉到拉瓦锡：炼金术士怎样一步步摸出了现代化学。', pages: 55, shortLabel: '看精华版 · 1:24', fullLabel: '完整版 · 6:14', slidesLabel: '翻图解 · 55页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
-          { id: 'hidden-creatures', title: '隐秘的生物', englishTitle: 'Hidden Creatures', author: 'Dino J. Martins 著 · Knopf 2026', coverBadge: '读书图解', coverHeadline: '隐秘的生物', coverSub: '寄生虫怎样悄悄塑造了动物、人类和历史', coverTheme: 'forest', summary: '跳蚤、蚊子、绦虫、水蛭……一位肯尼亚昆虫学家讲寄生虫的生存本事。', pages: 47, shortLabel: '看精华版 · 1:22', fullLabel: '完整版 · 5:00', slidesLabel: '翻图解 · 47页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
-          { id: 'poteto', title: '土豆姐和她的提示词', englishTitle: '@poteto', author: '人物解读 · Lauren Tan（@poteto）', coverBadge: '人物解读', coverHeadline: '土豆姐到底厉害在哪？', coverSub: '一口气看懂 Lauren Tan 的提示词用法，和她真正的秘密武器：验证', coverTheme: 'amber', summary: '一位资深工程师一个月交出两千多个代码改动，她是怎么跟 AI 说话的。', pages: 43, shortLabel: '看精华版 · 1:25', fullLabel: '完整版 · 4:47', slidesLabel: '翻图解 · 43页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' },
-          { id: 'philosophy-of-humor', title: '幽默哲学手册', englishTitle: 'Handbook of Humor', author: 'Lydia Amir 主编 · Palgrave 2026', coverBadge: '哲学图解', coverHeadline: '哲学为什么要认真对待“好笑”？', coverSub: '一图读懂《帕尔格雷夫幽默哲学手册》', coverTheme: 'yellow', summary: '45 章、2500 年：从古希腊到今天，哲学家们怎样认真对待“好笑”。', pages: 49, shortLabel: '看精华版 · 1:31', fullLabel: '完整版 · 4:44', slidesLabel: '翻图解 · 49页', url: 'https://claude.ai/artifact/41FVEEZM6iQ4z5TZwoH79Z' }
-        ],
-        games: []
-      };
-
       const BOOK_ART = {
-        navy: `<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+        navy: `<svg width="88" height="88" viewBox="0 0 96 96" aria-hidden="true">
           <circle cx="48" cy="40" r="24" fill="rgba(245,197,49,0.16)"/>
           <path d="M40 20h16v12l12 24a8 8 0 0 1-7.2 11.5H35.2A8 8 0 0 1 28 56l12-24V20z" fill="#293159" stroke="#F5C531" stroke-width="2.5"/>
           <path d="M32 54h32l-4 10H36l-4-10z" fill="#F5C531" opacity="0.88"/>
           <path d="M34 78c0-6 5-9 5-9s5 3 5 9a5 5 0 0 1-10 0zM43 78c0-7 5-11 5-11s5 4 5 11a5 5 0 0 1-10 0zM52 78c0-6 5-9 5-9s5 3 5 9a5 5 0 0 1-10 0z" fill="#F26849"/>
-          <circle cx="72" cy="24" r="3" fill="#F5C531"/><circle cx="23" cy="29" r="2.2" fill="#FFF"/>
         </svg>`,
-        forest: `<svg width="110" height="90" viewBox="0 0 110 90" aria-hidden="true">
+        forest: `<svg width="102" height="82" viewBox="0 0 110 90" aria-hidden="true">
           <path d="M18 62 C26 24, 54 24, 62 46 S90 66, 94 34" fill="none" stroke="#9CE05D" stroke-width="14" stroke-linecap="round"/>
           <path d="M18 62 C26 24, 54 24, 62 46 S90 66, 94 34" fill="none" stroke="#2D5A3D" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 8"/>
-          <circle cx="94" cy="34" r="9" fill="#9CE05D"/>
-          <circle cx="96" cy="32" r="2.5" fill="#0D1E18"/>
-          <circle cx="18" cy="62" r="6" fill="#E05A47"/>
+          <circle cx="94" cy="34" r="9" fill="#9CE05D"/><circle cx="18" cy="62" r="6" fill="#E05A47"/>
         </svg>`,
-        amber: `<svg width="104" height="90" viewBox="0 0 104 90" aria-hidden="true">
+        amber: `<svg width="96" height="82" viewBox="0 0 104 90" aria-hidden="true">
           <ellipse cx="52" cy="48" rx="34" ry="26" fill="#F3D6A4" stroke="#1A1A1A" stroke-width="3"/>
-          <circle cx="38" cy="44" r="3.5" fill="#1A1A1A"/>
-          <path d="M58 44h11" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="32" cy="54" r="3.5" fill="#E59872" opacity="0.7"/>
-          <circle cx="69" cy="54" r="3.5" fill="#E59872" opacity="0.7"/>
+          <circle cx="38" cy="44" r="3.5" fill="#1A1A1A"/><path d="M58 44h11" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round"/>
           <rect x="20" y="14" width="38" height="16" rx="8" fill="#1A1A1A"/>
           <text x="39" y="25" text-anchor="middle" font-size="9" fill="#F7DEC0" font-weight="700">@poteto</text>
         </svg>`,
-        yellow: `<svg width="116" height="86" viewBox="0 0 116 86" aria-hidden="true">
+        yellow: `<svg width="108" height="80" viewBox="0 0 116 86" aria-hidden="true">
           <circle cx="36" cy="44" r="26" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
           <circle cx="28" cy="37" r="3" fill="#1A1A1A"/><circle cx="44" cy="37" r="3" fill="#1A1A1A"/>
           <path d="M23 48c3 11 23 11 26 0z" fill="#E03E26" stroke="#1A1A1A" stroke-width="2"/>
           <circle cx="82" cy="44" r="23" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
           <circle cx="75" cy="38" r="2.5" fill="#1A1A1A"/><circle cx="89" cy="38" r="2.5" fill="#1A1A1A"/>
           <path d="M74 54c4-5 12-5 16 0" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M72 44c0 3 2 5 2 5s2-2 2-5" fill="#38BDF8"/>
         </svg>`
       };
 
       const GAME_ART = {
-        sail: `<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+        sail: `<svg width="128" height="128" viewBox="0 0 140 140" aria-hidden="true">
           <circle cx="70" cy="70" r="52" fill="rgba(56,189,248,0.16)" stroke="#F5C531" stroke-width="2"/>
           <path d="M28 96 Q70 112 112 96 L96 112 Q70 122 44 112 Z" fill="#5A3921" stroke="#F5C531" stroke-width="2"/>
           <path d="M68 34 L68 96 M68 38 L104 72 L68 74 Z M64 46 L38 78 L64 78 Z" fill="#FAF3E0" stroke="#F5C531" stroke-width="1.5"/>
         </svg>`,
-        jet: `<svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+        jet: `<svg width="136" height="136" viewBox="0 0 150 150" aria-hidden="true">
           <circle cx="75" cy="75" r="56" fill="rgba(56,189,248,0.12)"/>
-          <path d="M25 22 L45 58 L32 62 L62 108" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M122 28 L102 64 L114 68 L88 106" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
           <polygon points="75,26 92,70 122,94 116,104 86,94 82,118 68,118 64,94 34,104 28,94 58,70" fill="#E2E8F0" stroke="#38BDF8" stroke-width="2.5"/>
           <ellipse cx="75" cy="60" rx="6" ry="12" fill="#FDE047"/>
-          <path d="M68 118 L75 138 L82 118" fill="#38BDF8"/>
         </svg>`,
-        tetris: `<svg width="144" height="144" viewBox="0 0 144 144" aria-hidden="true">
+        tetris: `<svg width="128" height="128" viewBox="0 0 144 144" aria-hidden="true">
           <rect x="22" y="18" width="100" height="108" rx="10" fill="#060910" stroke="#9EB4E0" stroke-width="3"/>
-          <rect x="34" y="96" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="53" y="96" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="72" y="96" width="18" height="18" rx="2" fill="#34C6EB" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="91" y="96" width="18" height="18" rx="2" fill="#34C6EB" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="34" y="77" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="53" y="77" width="18" height="18" rx="2" fill="#F2C94C" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="53" y="42" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="34" y="61" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="53" y="61" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
-          <rect x="72" y="61" width="18" height="18" rx="2" fill="#B565D9" stroke="#FFF" stroke-opacity="0.45"/>
+          <rect x="34" y="96" width="18" height="18" rx="2" fill="#F2C94C"/><rect x="53" y="96" width="18" height="18" rx="2" fill="#F2C94C"/>
+          <rect x="72" y="96" width="18" height="18" rx="2" fill="#34C6EB"/><rect x="91" y="96" width="18" height="18" rx="2" fill="#34C6EB"/>
+          <rect x="53" y="61" width="18" height="18" rx="2" fill="#F26849"/><rect x="72" y="61" width="18" height="18" rx="2" fill="#F26849"/>
         </svg>`,
-        castle: `<svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
+        castle: `<svg width="124" height="124" viewBox="0 0 136 136" aria-hidden="true">
           <rect x="34" y="54" width="68" height="58" rx="4" fill="#8C2F23" stroke="#EAB844" stroke-width="2"/>
-          <rect x="28" y="42" width="18" height="16" fill="#A63A2B"/>
-          <rect x="59" y="42" width="18" height="16" fill="#A63A2B"/>
-          <rect x="90" y="42" width="18" height="16" fill="#A63A2B"/>
+          <rect x="28" y="42" width="18" height="16" fill="#A63A2B"/><rect x="59" y="42" width="18" height="16" fill="#A63A2B"/><rect x="90" y="42" width="18" height="16" fill="#A63A2B"/>
           <path d="M56 112 V84 a12 12 0 0 1 24 0 V112z" fill="#3B100A"/>
-          <line x1="68" y1="18" x2="68" y2="44" stroke="#EAB844" stroke-width="3"/>
-          <polygon points="68,18 98,28 68,38" fill="#E03E26"/>
-          <circle cx="24" cy="30" r="4" fill="#F5C531"/><circle cx="110" cy="46" r="3.5" fill="#F26849"/>
         </svg>`,
-        blocks: `<svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
-          <rect x="30" y="34" width="22" height="22" rx="3" fill="#F26849"/>
-          <rect x="54" y="34" width="22" height="22" rx="3" fill="#F26849"/>
-          <rect x="54" y="58" width="22" height="22" rx="3" fill="#F26849"/>
-          <rect x="78" y="58" width="22" height="22" rx="3" fill="#38BDF8"/>
-          <rect x="30" y="82" width="22" height="22" rx="3" fill="#F5C531"/>
-          <rect x="54" y="82" width="22" height="22" rx="3" fill="#F5C531"/>
-          <rect x="78" y="82" width="22" height="22" rx="3" fill="#A78BFA"/>
+        blocks: `<svg width="124" height="124" viewBox="0 0 136 136" aria-hidden="true">
+          <rect x="30" y="34" width="22" height="22" rx="3" fill="#F26849"/><rect x="54" y="34" width="22" height="22" rx="3" fill="#F26849"/>
+          <rect x="54" y="58" width="22" height="22" rx="3" fill="#38BDF8"/><rect x="78" y="58" width="22" height="22" rx="3" fill="#38BDF8"/>
+          <rect x="30" y="82" width="22" height="22" rx="3" fill="#F5C531"/><rect x="54" y="82" width="22" height="22" rx="3" fill="#F5C531"/>
         </svg>`
       };
 
-      const BTN_CLASS = {
-        gold: 'btn-game-gold',
-        cyan: 'btn-game-cyan',
-        coral: 'btn-game-coral'
-      };
+      const BTN_CLASS = { gold: 'btn-game-gold', cyan: 'btn-game-cyan', coral: 'btn-game-coral' };
 
-      let catalog = FALLBACK_CATALOG;
-      let activeHeroIdx = 0;
+      const PAGE_SIZE = 8;
+      let catalog = { site: {}, videos: [], books: [], games: [] };
+      let activeChannel = 'videos';
       let videoFilter = 'all';
       let gameFilter = 'all';
-      let currentPlayingVideoId = null;
+      let searchQuery = '';
+      let currentPage = 1;
+      let showAllVideos = false;
+      let currentVideoId = null;
+      let modalVideoId = null;
 
-      function numToZh(n) {
-        const map = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
-        return n <= 10 ? map[n] : String(n);
+      // DOM Refs
+      const stagePlayer = document.getElementById('stagePlayer');
+      const stageOverlay = document.getElementById('stageOverlay');
+      const stageOverlayLabel = document.getElementById('stageOverlayLabel');
+      const btnTogglePlay = document.getElementById('btnTogglePlay');
+      const btnPrevVid = document.getElementById('btnPrevVid');
+      const btnNextVid = document.getElementById('btnNextVid');
+      const btnPopout = document.getElementById('btnPopout');
+      const autoNextCheck = document.getElementById('autoNextCheck');
+
+      const modalPlayer = document.getElementById('modalPlayer');
+      const modalToggleBtn = document.getElementById('modalToggleBtn');
+      const videoModal = document.getElementById('videoModal');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      function getHeroItems() {
-        const vids = (catalog.videos || []).map(v => ({ kind: 'video', data: v, label: `3D · ${v.shortTitle || v.title}` }));
-        const books = (catalog.books || []).map(b => ({ kind: 'book', data: b, label: b.title }));
-        return [...vids, ...books];
-      }
-
-      function renderHero() {
-        const videos = catalog.videos || [];
-        const books = catalog.books || [];
-        const games = catalog.games || [];
-        const totalPages = books.reduce((s, b) => s + (b.pages || 0), 0);
-
-        document.getElementById('heroTitle').innerHTML = videos.length
-          ? `${numToZh(videos.length)}部 3D 剖面科普视频、<br />${numToZh(books.length)}本图书图解与${numToZh(games.length)}款小游戏`
-          : `${numToZh(books.length)}本书的图解视频<br />和${numToZh(games.length)}款随手能玩的小游戏`;
-        document.getElementById('heroSub').textContent = catalog.site.subtitle;
-        document.getElementById('statVideos').textContent = videos.length;
-        document.getElementById('statBooks').textContent = books.length;
-        document.getElementById('statPages').textContent = totalPages;
-        document.getElementById('statGames').textContent = games.length;
-        document.getElementById('footerLeft').textContent = catalog.site.footerLeft;
-        document.getElementById('footerRight').textContent = catalog.site.footerRight;
-
-        const heroItems = getHeroItems();
-        if (activeHeroIdx >= heroItems.length) activeHeroIdx = 0;
-
-        const pillsEl = document.getElementById('heroBookPills');
-        pillsEl.innerHTML = heroItems.map((item, i) =>
-          `<button type="button" class="switch-pill ${i === activeHeroIdx ? 'active' : ''}" data-hero-idx="${i}">${item.label}</button>`
-        ).join('');
-        pillsEl.querySelectorAll('button').forEach(btn => {
-          btn.onclick = () => {
-            activeHeroIdx = Number(btn.dataset.heroIdx);
-            renderHero();
-          };
+      function getFilteredVideos() {
+        const q = searchQuery.trim().toLowerCase();
+        return (catalog.videos || []).filter(v => {
+          if (videoFilter !== 'all' && v.category !== videoFilter) return false;
+          if (!q) return true;
+          const hay = [v.title, v.shortTitle, v.category, v.summary, ...(v.tags || []), ...(v.highlights || [])].join(' ').toLowerCase();
+          return hay.includes(q);
         });
+      }
 
-        const cur = heroItems[activeHeroIdx];
-        if (!cur) return;
+      function switchChannel(ch) {
+        activeChannel = ch;
+        document.querySelectorAll('.channel-tab').forEach(btn => {
+          const on = btn.dataset.channel === ch;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.channel-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${ch}`);
+        });
+        if (ch !== 'videos') stagePlayer.pause();
+      }
 
-        const coverEl = document.getElementById('phoneCover');
-        const linkEl = document.getElementById('phoneLink');
+      function syncStagePlayUI() {
+        const playing = !stagePlayer.paused && !stagePlayer.ended;
+        stageOverlay.classList.toggle('hidden', playing);
+        btnTogglePlay.textContent = playing ? '⏸ 暂停播放' : '▶ 立即播放';
+      }
 
-        if (cur.kind === 'video') {
-          const v = cur.data;
-          document.getElementById('heroStatus').textContent = `正在展示：《${v.title}》${v.category} · ${v.duration}`;
-          coverEl.className = 'phone-cover-wrap cover-navy';
-          coverEl.style.cursor = 'pointer';
-          coverEl.onclick = () => openVideoModal(v.id);
-          coverEl.innerHTML = `
-            <img src="${v.poster}" alt="${v.title}" class="phone-poster-bg" />
-            <div class="phone-poster-scrim"></div>
-            <div class="phone-z"><span class="video-badge">${v.badge || '3D 科普视频'}</span></div>
-            <div class="phone-z" style="display:flex;align-items:center;justify-content:center;flex:1;">
-              <div style="width:52px;height:52px;border-radius:50%;background:rgba(12,22,34,0.72);border:2px solid rgba(108,242,255,0.8);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 0 24px rgba(56,189,248,0.45);">▶</div>
-            </div>
-            <div class="phone-z">
-              <h3 class="cover-headline" style="font-size:17px;text-shadow:0 2px 10px rgba(0,0,0,0.85);">${v.title}</h3>
-            </div>
-          `;
-          document.getElementById('phoneMeta').textContent = `3D 科普 · ${v.duration}`;
-          linkEl.textContent = '立即播放 ▶';
-          linkEl.href = '#videos';
-          linkEl.removeAttribute('target');
-          linkEl.onclick = (e) => {
-            e.preventDefault();
-            openVideoModal(v.id);
-          };
-        } else {
-          const b = cur.data;
-          const cleanMeta = (b.shortLabel || '精华版').replace(/^看/, '');
-          document.getElementById('heroStatus').textContent = `正在展示：《${b.title}》${cleanMeta}`;
-          coverEl.className = `phone-cover-wrap cover-${b.coverTheme || 'navy'}`;
-          coverEl.style.cursor = 'default';
-          coverEl.onclick = null;
-          coverEl.innerHTML = `
-            <div><span class="cover-badge">${b.coverBadge || '读书图解'}</span></div>
-            <div class="cover-art">${BOOK_ART[b.coverTheme] || BOOK_ART.navy}</div>
-            <div>
-              <h3 class="cover-headline" style="font-size:21px;">${b.coverHeadline || b.title}</h3>
-              <div class="cover-sub" style="font-size:12px;">${b.coverSub || b.summary}</div>
-            </div>
-          `;
-          document.getElementById('phoneMeta').textContent = cleanMeta;
-          linkEl.textContent = '前往观看 ↗';
-          linkEl.href = b.url;
-          linkEl.target = '_blank';
-          linkEl.rel = 'noopener noreferrer';
-          linkEl.onclick = null;
+      function syncModalPlayUI() {
+        const playing = !modalPlayer.paused && !modalPlayer.ended;
+        modalToggleBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+      }
+
+      stagePlayer.addEventListener('play', syncStagePlayUI);
+      stagePlayer.addEventListener('pause', syncStagePlayUI);
+      stagePlayer.addEventListener('ended', () => {
+        syncStagePlayUI();
+        if (autoNextCheck.checked) stepVideo(1, true);
+      });
+
+      modalPlayer.addEventListener('play', syncModalPlayUI);
+      modalPlayer.addEventListener('pause', syncModalPlayUI);
+      modalPlayer.addEventListener('ended', () => {
+        syncModalPlayUI();
+        if (autoNextCheck.checked) stepModalVideo(1);
+      });
+
+      function loadStageVideo(videoId, autoplay = false, scrollIntoView = false) {
+        const all = catalog.videos || [];
+        const v = all.find(x => x.id === videoId) || all[0];
+        if (!v) return;
+
+        const changed = currentVideoId !== v.id;
+        currentVideoId = v.id;
+
+        if (changed || !stagePlayer.src) {
+          stagePlayer.pause();
+          stagePlayer.poster = v.poster;
+          stagePlayer.src = v.videoUrl;
+          stagePlayer.load();
+        }
+
+        document.getElementById('stageCategory').textContent = v.badge || v.category;
+        document.getElementById('stageDuration').textContent = `${v.category} · ${v.duration || ''} · ${v.resolution || '1080×1920 竖屏'}`;
+        document.getElementById('stageTitle').textContent = v.title;
+        document.getElementById('stageSummary').textContent = v.summary || '';
+        document.getElementById('stageHighlights').innerHTML = (v.highlights || [])
+          .map(h => `<span class="highlight-chip">✦ ${escapeHtml(h)}</span>`).join('');
+        stageOverlayLabel.textContent = `点击播放 · ${v.duration || ''}`;
+
+        const dl = document.getElementById('stageDownload');
+        dl.href = v.videoUrl;
+        dl.download = `${v.id}.mp4`;
+
+        renderTheaterPlaylist();
+        updatePlayingCardHighlight();
+        syncStagePlayUI();
+
+        if (scrollIntoView) {
+          document.getElementById('theaterStage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (autoplay) {
+          modalPlayer.pause();
+          stagePlayer.play().catch(() => {});
         }
       }
 
-      function renderVideos() {
-        const grid = document.getElementById('videosGrid');
-        const allVideos = catalog.videos || [];
-        const list = allVideos.filter(v => videoFilter === 'all' || v.category === videoFilter);
+      function stepVideo(delta, autoplay = true) {
+        const list = getFilteredVideos();
+        const pool = list.length ? list : (catalog.videos || []);
+        if (!pool.length) return;
+        const idx = pool.findIndex(x => x.id === currentVideoId);
+        const nextIdx = idx < 0 ? 0 : (idx + delta + pool.length) % pool.length;
+        loadStageVideo(pool[nextIdx].id, autoplay, false);
+      }
 
-        grid.innerHTML = list.map(v => `
-          <article class="video-card">
-            <div class="video-poster-wrap" data-play-video="${v.id}" role="button" tabindex="0" aria-label="播放 ${v.title}">
-              <img src="${v.poster}" alt="${v.title}" loading="lazy" />
-              <div class="video-poster-grad"></div>
-              <div class="video-top-badges">
-                <span class="video-badge">${v.badge || v.category}</span>
-                <span class="video-duration">${v.duration || '01:05'}</span>
-              </div>
-              <div class="video-play-circle" aria-hidden="true">▶</div>
-              <div class="video-poster-title">${v.title}</div>
+      function toggleStagePlay() {
+        if (!stagePlayer.src) {
+          loadStageVideo(currentVideoId, true, false);
+          return;
+        }
+        if (stagePlayer.paused || stagePlayer.ended) {
+          modalPlayer.pause();
+          stagePlayer.play().catch(() => {});
+        } else {
+          stagePlayer.pause();
+        }
+      }
+
+      stageOverlay.onclick = toggleStagePlay;
+      stageOverlay.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStagePlay(); }
+      };
+      btnTogglePlay.onclick = toggleStagePlay;
+      btnPrevVid.onclick = () => stepVideo(-1, true);
+      btnNextVid.onclick = () => stepVideo(1, true);
+      btnPopout.onclick = () => openVideoModal(currentVideoId);
+
+      function renderTheaterPlaylist() {
+        const list = getFilteredVideos();
+        const pool = list.length ? list : (catalog.videos || []);
+        document.getElementById('playlistHeading').textContent = `选集连播列表（${pool.length} 部）`;
+        const box = document.getElementById('theaterPlaylist');
+        box.innerHTML = pool.map(v => `
+          <button type="button" class="pl-item ${v.id === currentVideoId ? 'active' : ''}" data-pl-id="${v.id}">
+            <img class="pl-thumb" src="${v.poster}" alt="" loading="lazy" />
+            <div class="pl-text">
+              <div class="pl-name">${escapeHtml(v.shortTitle || v.title)}</div>
+              <div class="pl-sub">${v.id === currentVideoId ? '▶ 当前放映 · ' : ''}${escapeHtml(v.category)} · ${escapeHtml(v.duration)}</div>
             </div>
-            <div class="video-body">
-              <p class="video-summary">${v.summary}</p>
-              <div class="video-tags">
-                ${(v.tags || []).map(t => `<span class="video-tag">${t}</span>`).join('')}
+          </button>
+        `).join('');
+        box.querySelectorAll('[data-pl-id]').forEach(btn => {
+          btn.onclick = () => loadStageVideo(btn.dataset.plId, true, false);
+        });
+      }
+
+      function renderVideoFilters() {
+        const all = catalog.videos || [];
+        const counts = new Map();
+        all.forEach(v => {
+          const c = v.category || '其他';
+          counts.set(c, (counts.get(c) || 0) + 1);
+        });
+        const sortedCats = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+        const bar = document.getElementById('videoFilterBar');
+        bar.innerHTML = [
+          `<button type="button" class="filter-chip ${videoFilter === 'all' ? 'active' : ''}" data-cat="all">全部 <span>${all.length}</span></button>`,
+          ...sortedCats.map(([cat, cnt]) =>
+            `<button type="button" class="filter-chip ${videoFilter === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} <span>${cnt}</span></button>`
+          )
+        ].join('');
+
+        bar.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.onclick = () => {
+            videoFilter = btn.dataset.cat;
+            currentPage = 1;
+            showAllVideos = false;
+            renderVideoFilters();
+            renderVideosGrid();
+            renderTheaterPlaylist();
+          };
+        });
+      }
+
+      function updatePlayingCardHighlight() {
+        document.querySelectorAll('.vcard').forEach(el => {
+          el.classList.toggle('playing', el.dataset.cardId === currentVideoId);
+        });
+      }
+
+      function renderVideosGrid() {
+        const list = getFilteredVideos();
+        const grid = document.getElementById('videosGrid');
+        const pager = document.getElementById('videoPager');
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state">未找到匹配的视频，请尝试其他关键词或切换分类。</div>`;
+          pager.innerHTML = '';
+          return;
+        }
+
+        const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const visible = showAllVideos
+          ? list
+          : list.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+        document.getElementById('videoDirHint').textContent = showAllVideos
+          ? `已展开全部 ${list.length} 部视频 · 点卡片直接播放`
+          : `共 ${list.length} 部视频（当前第 ${currentPage}/${totalPages} 页）· 点卡片即在上方放映厅播放`;
+
+        grid.innerHTML = visible.map(v => `
+          <article class="vcard ${v.id === currentVideoId ? 'playing' : ''}" data-card-id="${v.id}">
+            <div class="vcard-thumb" data-stage-play="${v.id}" role="button" tabindex="0" aria-label="播放 ${escapeHtml(v.title)}">
+              <img src="${v.poster}" alt="${escapeHtml(v.title)}" loading="lazy" />
+              <div class="vcard-scrim"></div>
+              <div class="vcard-badges">
+                <span class="vcard-cat">${escapeHtml(v.category)}</span>
+                <span class="vcard-dur">${escapeHtml(v.duration)}</span>
               </div>
-              <div class="video-actions">
-                <button type="button" class="btn-video-play" data-play-video="${v.id}">▶ 立即播放</button>
-                <a href="${v.videoUrl}" download="${v.id}.mp4" class="btn-video-dl">⬇ 下载 MP4</a>
+              <div class="vcard-play-dot" aria-hidden="true">▶</div>
+              <span class="vcard-now">正在放映</span>
+            </div>
+            <div class="vcard-body">
+              <h3 class="vcard-title" title="${escapeHtml(v.title)}">${escapeHtml(v.shortTitle || v.title)}</h3>
+              <div class="vcard-actions">
+                <button type="button" class="vbtn-play" data-stage-play="${v.id}">▶ 播放</button>
+                <button type="button" class="vbtn-sub" data-popout-play="${v.id}" title="独立弹窗放大观看">⛶ 窗口</button>
+                <a href="${v.videoUrl}" download="${v.id}.mp4" class="vbtn-sub vbtn-dl-icon" title="下载 MP4">⬇</a>
               </div>
             </div>
           </article>
         `).join('');
 
-        grid.querySelectorAll('[data-play-video]').forEach(el => {
-          el.onclick = () => openVideoModal(el.dataset.playVideo);
+        grid.querySelectorAll('[data-stage-play]').forEach(el => {
+          el.onclick = () => loadStageVideo(el.dataset.stagePlay, true, true);
           el.onkeydown = (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              openVideoModal(el.dataset.playVideo);
+              loadStageVideo(el.dataset.stagePlay, true, true);
             }
           };
         });
+        grid.querySelectorAll('[data-popout-play]').forEach(btn => {
+          btn.onclick = () => openVideoModal(btn.dataset.popoutPlay);
+        });
+
+        // Render compact pagination controls
+        if (list.length <= PAGE_SIZE) {
+          pager.innerHTML = '';
+          return;
+        }
+        if (showAllVideos) {
+          pager.innerHTML = `<button type="button" class="pager-btn" id="btnCollapsePages">收起分页（每页 ${PAGE_SIZE} 部）</button>`;
+          document.getElementById('btnCollapsePages').onclick = () => {
+            showAllVideos = false;
+            currentPage = 1;
+            renderVideosGrid();
+          };
+          return;
+        }
+        let html = `<button type="button" class="pager-btn" id="btnPrevPage" ${currentPage <= 1 ? 'disabled' : ''}>← 上一页</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+          html += `<button type="button" class="pager-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`;
+        }
+        html += `<button type="button" class="pager-btn" id="btnNextPage" ${currentPage >= totalPages ? 'disabled' : ''}>下一页 →</button>`;
+        html += `<button type="button" class="pager-btn" id="btnExpandAll">展开全部 (${list.length})</button>`;
+        pager.innerHTML = html;
+
+        document.getElementById('btnPrevPage').onclick = () => { currentPage--; renderVideosGrid(); };
+        document.getElementById('btnNextPage').onclick = () => { currentPage++; renderVideosGrid(); };
+        document.getElementById('btnExpandAll').onclick = () => { showAllVideos = true; renderVideosGrid(); };
+        pager.querySelectorAll('[data-page]').forEach(b => {
+          b.onclick = () => { currentPage = Number(b.dataset.page); renderVideosGrid(); };
+        });
       }
 
+      // ==================== FLOATING CINEMA POPOUT MODAL ====================
       function openVideoModal(videoId) {
-        const videos = catalog.videos || [];
-        const v = videos.find(x => x.id === videoId) || videos[0];
+        const list = catalog.videos || [];
+        const v = list.find(x => x.id === videoId) || list[0];
         if (!v) return;
-        currentPlayingVideoId = v.id;
 
-        const player = document.getElementById('cinemaPlayer');
-        player.pause();
-        player.poster = v.poster;
-        player.src = v.videoUrl;
-        player.load();
+        // Pause inline player so only one audio stream plays
+        stagePlayer.pause();
+        modalVideoId = v.id;
+        loadStageVideo(v.id, false, false);
+
+        modalPlayer.pause();
+        modalPlayer.poster = v.poster;
+        modalPlayer.src = v.videoUrl;
+        modalPlayer.load();
 
         document.getElementById('videoModalBadge').textContent = v.badge || v.category;
         document.getElementById('videoModalTitle').textContent = v.title;
         document.getElementById('videoModalMeta').textContent = `${v.category} · ${v.duration} · ${v.resolution || '1080×1920 竖屏'}`;
-        document.getElementById('videoModalSummary').textContent = v.summary;
+        document.getElementById('videoModalSummary').textContent = v.summary || '';
         document.getElementById('videoModalHighlights').innerHTML = (v.highlights || [])
-          .map(h => `<span class="video-tag">✦ ${h}</span>`)
-          .join('');
+          .map(h => `<span class="highlight-chip">✦ ${escapeHtml(h)}</span>`).join('');
 
-        const dlBtn = document.getElementById('videoModalDownload');
-        dlBtn.href = v.videoUrl;
-        dlBtn.download = `${v.id}.mp4`;
+        const dl = document.getElementById('videoModalDownload');
+        dl.href = v.videoUrl;
+        dl.download = `${v.id}.mp4`;
         document.getElementById('videoModalOpenRaw').href = v.videoUrl;
 
         const pl = document.getElementById('videoModalPlaylist');
-        pl.innerHTML = videos.map(item => `
-          <button type="button" class="video-playlist-item ${item.id === v.id ? 'active' : ''}" data-switch-video="${item.id}">
-            <span>${item.id === v.id ? '▶ ' : ''}${item.shortTitle || item.title}</span>
-            <span style="opacity:0.7;font-variant-numeric:tabular-nums;">${item.duration}</span>
+        pl.innerHTML = list.map(item => `
+          <button type="button" class="modal-pl-btn ${item.id === v.id ? 'active' : ''}" data-m-vid="${item.id}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.id === v.id ? '▶ ' : ''}${escapeHtml(item.shortTitle || item.title)}</span>
+            <span style="opacity:0.72;flex-shrink:0;font-variant-numeric:tabular-nums;">${escapeHtml(item.duration)}</span>
           </button>
         `).join('');
-        pl.querySelectorAll('[data-switch-video]').forEach(btn => {
-          btn.onclick = () => openVideoModal(btn.dataset.switchVideo);
+        pl.querySelectorAll('[data-m-vid]').forEach(b => {
+          b.onclick = () => openVideoModal(b.dataset.mVid);
         });
 
-        document.getElementById('videoModal').classList.add('open');
-        player.play().catch(() => {});
+        videoModal.classList.add('open');
+        modalPlayer.play().catch(() => {});
+        syncModalPlayUI();
+      }
+
+      function stepModalVideo(delta) {
+        const list = catalog.videos || [];
+        if (!list.length) return;
+        const idx = list.findIndex(x => x.id === modalVideoId);
+        const nextIdx = idx < 0 ? 0 : (idx + delta + list.length) % list.length;
+        openVideoModal(list[nextIdx].id);
       }
 
       function closeVideoModal() {
-        const player = document.getElementById('cinemaPlayer');
-        player.pause();
-        document.getElementById('videoModal').classList.remove('open');
+        modalPlayer.pause();
+        videoModal.classList.remove('open');
       }
 
       document.getElementById('videoModalCloseBtn').onclick = closeVideoModal;
-      document.getElementById('videoModal').onclick = (e) => {
-        if (e.target.id === 'videoModal') closeVideoModal();
+      document.getElementById('modalPrevBtn').onclick = () => stepModalVideo(-1);
+      document.getElementById('modalNextBtn').onclick = () => stepModalVideo(1);
+      modalToggleBtn.onclick = () => {
+        if (modalPlayer.paused || modalPlayer.ended) modalPlayer.play().catch(() => {});
+        else modalPlayer.pause();
       };
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeVideoModal();
-          document.getElementById('detailModal').classList.remove('open');
-        }
-      });
+      videoModal.onclick = (e) => { if (e.target === videoModal) closeVideoModal(); };
 
+      // ==================== BOOKS & GAMES ====================
       function renderBooks() {
+        const q = searchQuery.trim().toLowerCase();
+        const list = (catalog.books || []).filter(b => {
+          if (!q) return true;
+          return [b.title, b.englishTitle, b.author, b.summary].join(' ').toLowerCase().includes(q);
+        });
+        const totalPages = (catalog.books || []).reduce((s, b) => s + (b.pages || 0), 0);
+        document.getElementById('booksDirHint').textContent = `精选 ${(catalog.books || []).length} 本书共 ${totalPages} 页视觉图解，点击封面直达精华版或翻阅图文`;
+
         const grid = document.getElementById('booksGrid');
-        grid.innerHTML = catalog.books.map(b => `
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state">未找到匹配的图书解说。</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(b => `
           <article class="book-card">
             <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="book-cover cover-${b.coverTheme || 'navy'}">
-              <div><span class="cover-badge">${b.coverBadge || '读书图解'}</span></div>
+              <div><span class="cover-badge">${escapeHtml(b.coverBadge || '读书图解')}</span></div>
               <div class="cover-art">${BOOK_ART[b.coverTheme] || BOOK_ART.navy}</div>
               <div>
-                <h3 class="cover-headline">${b.coverHeadline || b.title}</h3>
-                <div class="cover-sub">${b.coverSub || ''}</div>
+                <h3 class="cover-headline">${escapeHtml(b.coverHeadline || b.title)}</h3>
+                <div class="cover-sub">${escapeHtml(b.coverSub || '')}</div>
               </div>
             </a>
             <div class="book-body">
-              <h3 class="book-title">${b.title}</h3>
-              <div class="book-author">${b.author}</div>
-              <p class="book-summary">${b.summary}</p>
-              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-primary-red">${b.shortLabel || '看精华版'}</a>
+              <h3 class="book-title">${escapeHtml(b.title)}</h3>
+              <div class="book-author">${escapeHtml(b.author)}</div>
+              <p class="book-summary">${escapeHtml(b.summary)}</p>
+              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-primary-red">${escapeHtml(b.shortLabel || '看精华版')}</a>
               <div class="book-sub-btns">
-                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-soft">${b.fullLabel || '完整版'}</a>
-                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-soft">${b.slidesLabel || '翻图解'}</a>
+                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-soft">${escapeHtml(b.fullLabel || '完整版')}</a>
+                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-soft">${escapeHtml(b.slidesLabel || '翻图解')}</a>
               </div>
             </div>
           </article>
@@ -1483,34 +1678,38 @@
       }
 
       function renderGames() {
-        const grid = document.getElementById('gamesGrid');
-        const list = catalog.games.filter(g => {
-          if (gameFilter === 'github') return Boolean(g.repoUrl);
-          if (gameFilter === 'archive') return !g.repoUrl;
-          return true;
+        const q = searchQuery.trim().toLowerCase();
+        const list = (catalog.games || []).filter(g => {
+          if (gameFilter === 'github' && !g.repoUrl) return false;
+          if (gameFilter === 'archive' && g.repoUrl) return false;
+          if (!q) return true;
+          return [g.title, g.description, g.intro, ...(g.tags || [])].join(' ').toLowerCase().includes(q);
         });
-
+        const grid = document.getElementById('gamesGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state">未找到匹配的小游戏。</div>`;
+          return;
+        }
         grid.innerHTML = list.map((g, idx) => {
-          const isFeatured = gameFilter === 'all' && idx === 0 && g.featured;
+          const isFeatured = gameFilter === 'all' && !q && idx === 0 && g.featured;
           const visualHtml = g.coverImage
-            ? `<img src="${g.coverImage}" alt="${g.title}" /><div class="game-visual-overlay"></div>`
+            ? `<img src="${g.coverImage}" alt="${escapeHtml(g.title)}" /><div class="game-visual-overlay"></div>`
             : (GAME_ART[g.iconType] || GAME_ART.blocks);
           return `
             <article class="game-card game-${g.theme || 'ocean'} ${isFeatured ? 'featured' : ''}">
               <div class="game-content">
                 <div>
-                  <span class="game-badge">${g.badge || '小游戏'}</span>
-                  <h3 class="game-title">${g.title}</h3>
-                  <p class="game-desc">${g.description}</p>
-                  ${g.intro ? `<p class="game-intro">${g.intro}</p>` : ''}
+                  <span class="game-badge">${escapeHtml(g.badge || '小游戏')}</span>
+                  <h3 class="game-title">${escapeHtml(g.title)}</h3>
+                  <p class="game-desc">${escapeHtml(g.description)}</p>
                   <div class="game-tags">
-                    ${(g.tags || []).map(t => `<span class="game-tag">${t}</span>`).join('')}
+                    ${(g.tags || []).map(t => `<span class="game-tag">${escapeHtml(t)}</span>`).join('')}
                   </div>
                 </div>
                 <div class="game-actions">
-                  <a href="${g.playUrl}" target="_blank" rel="noopener noreferrer" class="btn-game ${BTN_CLASS[g.accentBtn] || 'btn-game-gold'}">${g.ctaText || '立即游玩'} ↗</a>
+                  <a href="${g.playUrl}" target="_blank" rel="noopener noreferrer" class="btn-game ${BTN_CLASS[g.accentBtn] || 'btn-game-gold'}">${escapeHtml(g.ctaText || '立即游玩')} ↗</a>
                   <button type="button" class="btn-game-ghost" data-game-detail="${g.id}">玩法介绍</button>
-                  ${g.repoUrl ? `<a href="${g.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-game-ghost">GitHub 源码</a>` : ''}
+                  ${g.repoUrl ? `<a href="${g.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-game-ghost">源码</a>` : ''}
                 </div>
               </div>
               <div class="game-visual">${visualHtml}</div>
@@ -1520,7 +1719,7 @@
 
         grid.querySelectorAll('[data-game-detail]').forEach(btn => {
           btn.onclick = () => {
-            const g = catalog.games.find(x => x.id === btn.dataset.gameDetail);
+            const g = (catalog.games || []).find(x => x.id === btn.dataset.gameDetail);
             if (g) openGameModal(g);
           };
         });
@@ -1533,16 +1732,11 @@
         document.getElementById('modalIntro').textContent = g.intro || g.description;
         document.getElementById('modalControls').textContent = g.controls || '手机触控与电脑键盘均可操作';
         document.getElementById('modalTags').innerHTML = (g.tags || [])
-          .map(t => `<span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#F5F2EC;color:#3B372F;">${t}</span>`)
-          .join('');
+          .map(t => `<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1ECE3;color:#3B372F;">${escapeHtml(t)}</span>`).join('');
         document.getElementById('modalPlayBtn').href = g.playUrl;
         const repoBtn = document.getElementById('modalRepoBtn');
-        if (g.repoUrl) {
-          repoBtn.href = g.repoUrl;
-          repoBtn.style.display = 'inline-block';
-        } else {
-          repoBtn.style.display = 'none';
-        }
+        if (g.repoUrl) { repoBtn.href = g.repoUrl; repoBtn.style.display = 'inline-block'; }
+        else { repoBtn.style.display = 'none'; }
         document.getElementById('detailModal').classList.add('open');
       }
 
@@ -1551,14 +1745,15 @@
         if (e.target.id === 'detailModal') e.currentTarget.classList.remove('open');
       };
 
-      document.querySelectorAll('#videoFilterBar .filter-chip').forEach(btn => {
-        btn.onclick = () => {
-          videoFilter = btn.dataset.videoFilter;
-          document.querySelectorAll('#videoFilterBar .filter-chip').forEach(b => b.classList.toggle('active', b === btn));
-          renderVideos();
-        };
+      // Global listeners
+      document.querySelectorAll('.channel-tab').forEach(btn => {
+        btn.onclick = () => switchChannel(btn.dataset.channel);
       });
-
+      document.getElementById('brandHome').onclick = (e) => {
+        e.preventDefault();
+        switchChannel('videos');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
       document.querySelectorAll('#gameFilterBar .filter-chip').forEach(btn => {
         btn.onclick = () => {
           gameFilter = btn.dataset.gameFilter;
@@ -1567,17 +1762,57 @@
         };
       });
 
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        searchClear.classList.toggle('visible', Boolean(searchQuery));
+        currentPage = 1;
+        renderVideosGrid();
+        renderTheaterPlaylist();
+        renderBooks();
+        renderGames();
+      });
+      searchClear.onclick = () => {
+        searchInput.value = '';
+        searchQuery = '';
+        searchClear.classList.remove('visible');
+        currentPage = 1;
+        renderVideosGrid();
+        renderTheaterPlaylist();
+        renderBooks();
+        renderGames();
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeVideoModal();
+          document.getElementById('detailModal').classList.remove('open');
+        }
+      });
+
       async function boot() {
         try {
           const res = await fetch('./catalog.json', { cache: 'no-store' });
           if (res.ok) catalog = await res.json();
-        } catch {
-          // Keeps embedded fallback snapshot if offline
+        } catch (err) {
+          console.error('Failed to load catalog.json', err);
         }
-        renderHero();
-        renderVideos();
+        document.getElementById('countVideos').textContent = (catalog.videos || []).length;
+        document.getElementById('countBooks').textContent = (catalog.books || []).length;
+        document.getElementById('countGames').textContent = (catalog.games || []).length;
+        if (catalog.site && catalog.site.footerLeft) document.getElementById('footerLeft').textContent = catalog.site.footerLeft;
+        if (catalog.site && catalog.site.footerRight) document.getElementById('footerRight').textContent = catalog.site.footerRight;
+
+        renderVideoFilters();
+        if ((catalog.videos || []).length) {
+          loadStageVideo(catalog.videos[0].id, false, false);
+        }
+        renderVideosGrid();
         renderBooks();
         renderGames();
+
+        // Deep-link hash support (#books, #games, #videos)
+        const h = location.hash.replace('#', '');
+        if (h === 'books' || h === 'games' || h === 'videos') switchChannel(h);
       }
       boot();
     })();
