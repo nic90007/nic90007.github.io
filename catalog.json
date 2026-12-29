@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "sensory-jailbreak",
+      "title": "人类看见的世界不到 0.0035%！当 AI 解锁 100 种新感官，宇宙究竟长什么样？",
+      "shortTitle": "感官越狱：100种新感知",
+      "category": "AI未来",
+      "badge": "最新 · 感官推演",
+      "duration": "01:55",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-29",
+      "summary": "人类可见光不到整个电磁波谱的 0.0035%。当 AI 与神经接口撬开碳基锁孔，带你一口气跨越全频谱视觉、双黑洞引力波触觉、通用皮层解码、代码漏洞具身化、量子概率云直觉与 100 种未来新感官星图。",
+      "highlights": [
+        "0.0035%光学窄带",
+        "全频谱与大爆炸余晖",
+        "双黑洞引力波触觉",
+        "百维新感官星图"
+      ],
+      "tags": [
+        "AI未来",
+        "感官越狱",
+        "十幕未来推演"
+      ],
+      "poster": "./assets/video_sensory_jailbreak.jpg",
+      "videoUrl": "./videos/sensory-jailbreak.mp4"
+    },
+    {
       "id": "von-neumann-seed",
       "title": "忘掉星际飞船！一克自我复制的芯片，如何用 100 万年点亮整座银河？",
       "shortTitle": "冯·诺依曼之种：点亮银河",
