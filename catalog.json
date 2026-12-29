@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "von-neumann-seed",
+      "title": "忘掉星际飞船！一克自我复制的芯片，如何用 100 万年点亮整座银河？",
+      "shortTitle": "冯·诺依曼之种：点亮银河",
+      "category": "AI未来",
+      "badge": "最新 · 星际推演",
+      "duration": "01:54",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-29",
+      "summary": "忘掉百万吨世代飞船与血肉冬眠舱：90秒级十幕硬核推演，看一克光子晶圆如何借百吉瓦激光帆万倍重力弹射、无燃料磁帆刹车、就地拆解小行星建厂，以 37 次指数分裂在 100 万年内点亮整座银河系。",
+      "highlights": [
+        "100GW激光帆弹射",
+        "48km超导磁帆刹车",
+        "小行星原位分子建厂",
+        "2³⁷分裂点亮银河"
+      ],
+      "tags": [
+        "AI未来",
+        "冯诺依曼之种",
+        "十幕星际推演"
+      ],
+      "poster": "./assets/video_von_neumann_seed.jpg",
+      "videoUrl": "./videos/von-neumann-seed.mp4"
+    },
+    {
       "id": "fiber-optic-light-tunnel",
       "title": "比头发丝还细的光纤，怎么一秒传完上百部电影？",
       "shortTitle": "光纤的光速镜子隧道",
