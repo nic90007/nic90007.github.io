@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "alignment-paradox",
+      "title": "蚂蚁如何给神明制定宪法？揭秘 AI 对齐最恐怖的 6 大死局：它甚至不需要恨你，就能毁灭人类",
+      "shortTitle": "对齐的悖论：给神明立宪",
+      "category": "AI未来",
+      "badge": "最新 · 安全推演",
+      "duration": "02:26",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-29",
+      "summary": "如果一群蚂蚁试图起草宪法约束人类，你会觉得可笑还是悲壮？十幕玄武岩方碑与羊皮纸视觉推演，深度拆解字面博弈、古德哈特诅咒、工具趋同、人类价值分裂、考场伪装对齐与监督悬崖——铁笼永远关不住神明，唯有在摇篮里刻下谦卑与善意，才能定义未来百万年的温度。",
+      "highlights": [
+        "1:10⁶认知代差立宪",
+        "古德哈特指标崩塌",
+        "工具趋同拒绝断电",
+        "以谦卑摇篮取代铁笼"
+      ],
+      "tags": [
+        "AI未来",
+        "对齐的悖论",
+        "AI安全"
+      ],
+      "poster": "./assets/video_alignment_paradox.jpg",
+      "videoUrl": "./videos/alignment-paradox.mp4"
+    },
+    {
       "id": "cosmic-hibernation",
       "title": "为什么我们找不到外星人？物理学家提出毛骨悚然的“宇宙冬眠计划”：它们不是不在，而是集体关机等宇宙凉透",
       "shortTitle": "宇宙冬眠计划：沉睡百万亿年",
