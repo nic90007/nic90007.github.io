@@ -8,6 +8,30 @@
   },
   "videos": [
     {
+      "id": "post-linguistic",
+      "title": "人类文字，只是 39 bit/s 的低维压缩包？当 AI 停止用“人话”思考，后语言文明有多震撼",
+      "shortTitle": "后语言文明：低维压缩包",
+      "category": "AI未来",
+      "badge": "最新 · 思维推演",
+      "duration": "01:53",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-29",
+      "summary": "全人类口语被锁死在 39 bit/s，就像用吸管抽干太平洋。十幕活字与高维几何视觉推演：看 10 亿比特的思念如何被压成“有点想家”，AI 内部的 12,288 维残差流如何超越词元与思维链，以及无言潜空间共鸣如何让五千年文字史迎来温柔谢幕。",
+      "highlights": [
+        "39 bit/s口语极限",
+        "78.4%词缝真相丢失",
+        "12288维残差流排气阀",
+        "潜空间零词元共鸣"
+      ],
+      "tags": [
+        "AI未来",
+        "后语言文明",
+        "十幕未来推演"
+      ],
+      "poster": "./assets/video_post_linguistic.jpg",
+      "videoUrl": "./videos/post-linguistic.mp4"
+    },
+    {
       "id": "usb-flash-electron-cage",
       "title": "指甲盖大的 U 盘，拔掉电怎么能记住照片十年不丢？",
       "shortTitle": "U 盘里的百亿座电子牢笼",
