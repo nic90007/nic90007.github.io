@@ -508,6 +508,29 @@
   ],
   "games": [
     {
+      "id": "red-front-h5",
+      "title": "红色前线：天穹指挥官",
+      "badge": "新作 · 红警即时战略",
+      "publishedAt": "2026-12-30",
+      "theme": "maroon",
+      "accentBtn": "gold",
+      "description": "致敬经典《红色警戒》的高空俯视角写实即时战略游戏：基地建造、造兵推演、拖拽挖战壕与七大战区抢地盘，配备动态光影爆炸与空间声效。",
+      "intro": "扮演高空天穹指挥官，俯瞰 2400×1500 东欧战地沙盘！兴建核能电厂、矿石精炼厂（带自动采矿车）、步兵营、战车工厂、雷达站与高压磁暴线圈；批量生产动员兵、战壕工兵、火箭筒兵、磁暴步兵、犀牛坦克、V3 曲射火箭车与双管天启坦克。按 T 拖拽挖掘立体沙袋战壕与铁丝网，步兵进驻即获 60% 减伤与 +32% 射程且免疫碾压；更能呼叫空降伞兵、米格三机地毯轰炸与经典铁幕无敌护盾！",
+      "controls": "左键点选/框选部队（双击选同兵种） · 右键移动/集火/进驻战壕 · WASD/方向键/右键拖拽/点击雷达移镜头 · 滚轮缩放 · T 挖战壕 · Q 攻击移动 · G 全军 · Space 暂停",
+      "tags": [
+        "红警复刻",
+        "拖拽挖战壕",
+        "抢地盘RTS",
+        "写实爆炸声效"
+      ],
+      "ctaText": "进入战区指挥",
+      "playUrl": "https://nic90007.github.io/red-front-h5/",
+      "repoUrl": "https://github.com/nic90007/red-front-h5",
+      "iconType": "castle",
+      "featured": true,
+      "coverImage": "./assets/red_front_cover.jpg"
+    },
+    {
       "id": "san-guo-zhi-h5",
       "title": "三国志 · 九州风云",
       "badge": "新作 · 历史策略 RPG",
