@@ -8,6 +8,31 @@
   },
   "videos": [
     {
+      "id": "synaptic-sync",
+      "title": "教育消亡与突触同步：十年寒窗坍缩为一秒",
+      "shortTitle": "教育消亡与突触同步",
+      "category": "AI未来",
+      "badge": "最新 · 10幕推演",
+      "duration": "02:40",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-31",
+      "summary": "从 39 bit/s 口语带宽瓶颈、10¹⁴ 突触权重矩阵、100 Gbps 皮层写入到校园解体、神经沙盒与开源脑权公地，十幕推演当知识一秒可得，教育将如何重生。",
+      "highlights": [
+        "39 bit/s 窄门",
+        "100 Gbps 突触同步",
+        "神经沙盒与回滚",
+        "提问即文明"
+      ],
+      "tags": [
+        "AI未来",
+        "脑机接口",
+        "神经科学",
+        "未来教育"
+      ],
+      "poster": "assets/video_synaptic_sync.jpg",
+      "videoUrl": "videos/synaptic-sync.mp4"
+    },
+    {
       "id": "silicon-polis",
       "title": "没有人类员工、不用工商注册、半秒打完官司！当 AI 拥有独立钱包，一座“硅基城邦”正在接管全球贸易",
       "shortTitle": "硅基城邦：自治算法经济体",
