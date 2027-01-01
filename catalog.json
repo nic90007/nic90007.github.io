@@ -8,6 +8,31 @@
   },
   "videos": [
     {
+      "id": "ten-years-one-second",
+      "title": "十年寒窗，坍缩为一秒：如果知识可以直接写入突触",
+      "shortTitle": "十年寒窗坍缩为一秒",
+      "category": "AI未来",
+      "badge": "最新 · 10幕推演",
+      "duration": "02:28",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2026-12-31",
+      "summary": "从艾宾浩斯遗忘曲线、每秒 39 比特的语言窄门、10¹⁴ 个突触权重，到神经元同步、满分教室与已知的边界，十幕推演当十年寒窗坍缩为一秒，教育还剩下什么。",
+      "highlights": [
+        "3650 天 → 1 秒",
+        "39 bit/s 窄门",
+        "人人满分的教室",
+        "学会提问仍需一生"
+      ],
+      "tags": [
+        "AI未来",
+        "脑机接口",
+        "神经科学",
+        "未来教育"
+      ],
+      "poster": "assets/video_ten_years_one_second.jpg",
+      "videoUrl": "videos/ten-years-one-second.mp4"
+    },
+    {
       "id": "synaptic-sync",
       "title": "教育消亡与突触同步：十年寒窗坍缩为一秒",
       "shortTitle": "教育消亡与突触同步",
