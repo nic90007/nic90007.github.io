@@ -8,6 +8,31 @@
   },
   "videos": [
     {
+      "id": "model-collapse",
+      "title": "模型坍缩：当 AI 开始吃自己生成的数据，文明会陷入回音室吗？",
+      "shortTitle": "模型坍缩",
+      "category": "AI未来",
+      "badge": "最新 · 思辨10幕",
+      "duration": "03:04",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2027-01-02",
+      "summary": "结合 Nature 2024 封面论文、香农数据处理不等式，正面引入斯坦福/MIT累积修正与 AlphaZero 外部验证器两大反方视角，探讨为何人生与艺术没有编译器、唯有肉身经验能为文明注入新熵。",
+      "highlights": [
+        "Nature 2024 实证",
+        "Stanford/MIT 反方修正",
+        "人生与艺术无编译器",
+        "肉身经验注入新熵"
+      ],
+      "tags": [
+        "AI未来",
+        "模型坍缩",
+        "信息论",
+        "人文思辨"
+      ],
+      "poster": "assets/video_model_collapse.jpg",
+      "videoUrl": "videos/model-collapse.mp4"
+    },
+    {
       "id": "post-labor",
       "title": "后劳动纪元：当“工作”成为博物馆里的古词",
       "shortTitle": "后劳动纪元",
