@@ -8,6 +8,31 @@
   },
   "videos": [
     {
+      "id": "post-labor",
+      "title": "后劳动纪元：当“工作”成为博物馆里的古词",
+      "shortTitle": "后劳动纪元",
+      "category": "AI未来",
+      "badge": "最新 · 10幕推演",
+      "duration": "02:43",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2027-01-02",
+      "summary": "从博物馆展柜里停摆的打卡钟、250年工业上班括弧、体力与脑力双重自动化、全民算力文明分红，一路推演到意义真空、业余文艺复兴与不可替代的真人在场。",
+      "highlights": [
+        "250年上班临时发明",
+        "全民算力文明分红",
+        "业余文艺复兴",
+        "不可替代的真人在场"
+      ],
+      "tags": [
+        "AI未来",
+        "后劳动纪元",
+        "未来社会",
+        "人工智能"
+      ],
+      "poster": "assets/video_post_labor.jpg",
+      "videoUrl": "videos/post-labor.mp4"
+    },
+    {
       "id": "ending-aging",
       "title": "终结衰老：把人体还原为可调试的源代码",
       "shortTitle": "终结衰老",
