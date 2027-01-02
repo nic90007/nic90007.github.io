@@ -8,6 +8,31 @@
   },
   "videos": [
     {
+      "id": "ending-aging",
+      "title": "终结衰老：把人体还原为可调试的源代码",
+      "shortTitle": "终结衰老",
+      "category": "AI未来",
+      "badge": "最新 · 10幕推演",
+      "duration": "02:57",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2027-01-02",
+      "summary": "从 30 亿碱基源码、表观遗传信息失真、僵尸细胞垃圾回收、37 万亿细胞数字孪生，一路推演到山中因子版本回滚、活体单碱基热修、自体器官热插拔与长寿逃逸速度。",
+      "highlights": [
+        "表观遗传信息失真",
+        "数字孪生断点调试",
+        "山中因子版本回滚",
+        "长寿逃逸速度"
+      ],
+      "tags": [
+        "AI未来",
+        "抗衰老",
+        "长寿科学",
+        "基因编辑"
+      ],
+      "poster": "assets/video_ending_aging.jpg",
+      "videoUrl": "videos/ending-aging.mp4"
+    },
+    {
       "id": "liquid-consciousness",
       "title": "意识的液态化：个体解体与“死亡”的终结",
       "shortTitle": "意识的液态化",
