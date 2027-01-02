@@ -8,6 +8,31 @@
   },
   "videos": [
     {
+      "id": "liquid-consciousness",
+      "title": "意识的液态化：个体解体与“死亡”的终结",
+      "shortTitle": "意识的液态化",
+      "category": "AI未来",
+      "badge": "最新 · 10幕推演",
+      "duration": "02:46",
+      "resolution": "1080×1920 竖屏",
+      "publishedAt": "2027-01-02",
+      "summary": "从 1.4 千克颅骨孤岛、意识分叉（Fork）、百年记忆合流（Merge）、灵魂短暂交融，一路推演到死亡退化为终端掉线、法律解体、意识半透膜与无限时间里的专注之爱。",
+      "highlights": [
+        "意识分叉与合流",
+        "死亡退化为掉线",
+        "稀释危机与半透膜",
+        "无限时间里的专注"
+      ],
+      "tags": [
+        "AI未来",
+        "意识上传",
+        "科幻哲学",
+        "未来文明"
+      ],
+      "poster": "assets/video_liquid_consciousness.jpg",
+      "videoUrl": "videos/liquid-consciousness.mp4"
+    },
+    {
       "id": "ten-years-one-second",
       "title": "十年寒窗，坍缩为一秒：如果知识可以直接写入突触",
       "shortTitle": "十年寒窗坍缩为一秒",
